@@ -1,0 +1,694 @@
+<!--
+    The neutral (English) resource dictionary of the Ref Lab presentation layer.
+
+    Scope: the English surface of the application — screen titles, column
+    headers, administration labels and the English test-catalogue wording.
+    The Arabic surface has its own dictionary, Resources/Strings.ar.xaml, and
+    the two dictionaries use disjoint key sets, so a surface always renders in
+    the language it was designed for regardless of the workstation locale.
+
+    Every Arabic string in this project is authorised by Docs/ui-labels-verified.md.
+    This dictionary contains no Arabic.
+-->
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+
+    <!-- Screen titles -->
+    <sys:String x:Key="App.Title">Ref Lab</sys:String>
+    <sys:String x:Key="SignIn.Title">Sign in to the laboratory</sys:String>
+    <sys:String x:Key="Shell.Database">SQL DATABASE</sys:String>
+    <sys:String x:Key="Shell.UserName">User Name</sys:String>
+    <sys:String x:Key="Shell.LastLogin">Last Login</sys:String>
+    <sys:String x:Key="Shell.Today">Today</sys:String>
+    <sys:String x:Key="Shell.Language">Language</sys:String>
+    <sys:String x:Key="Screen.SignIn">Sign-in</sys:String>
+    <sys:String x:Key="Screen.PatientWork">Patient work</sys:String>
+    <sys:String x:Key="Screen.TestCatalogue">Test catalogue</sys:String>
+    <sys:String x:Key="Screen.CatalogueAdministration">Catalogue administration</sys:String>
+    <sys:String x:Key="Screen.SendOut">Send-out queue</sys:String>
+    <sys:String x:Key="Screen.Microbiology">Microbiology and farm results</sys:String>
+    <sys:String x:Key="Screen.Accounting">Accounting</sys:String>
+    <sys:String x:Key="Screen.PartiesPricing">Parties and pricing</sys:String>
+    <sys:String x:Key="Screen.ReportSetup">Report setup</sys:String>
+    <sys:String x:Key="Screen.LaboratorySettings">Laboratory settings</sys:String>
+    <sys:String x:Key="Screen.OperatorAdministration">Operator administration</sys:String>
+    <sys:String x:Key="Screen.Statistics">Statistics and performance</sys:String>
+    <sys:String x:Key="Screen.Audit">Audit trail and attendance</sys:String>
+    <sys:String x:Key="Screen.Reception">Reception</sys:String>
+
+    <!--
+        Panel headings.
+
+        A panel names itself on a header band. The wording belongs to the
+        resource dictionary, like every other caption the application shows.
+    -->
+    <sys:String x:Key="Panel.CatalogueTitle">Routine test menu</sys:String>
+    <sys:String x:Key="Panel.RoutineTests">Routine Tests</sys:String>
+    <sys:String x:Key="Panel.SendOutOnly">Send-out only</sys:String>
+    <sys:String x:Key="Panel.SelectedTest">Selected Test</sys:String>
+    <sys:String x:Key="Panel.Results">Results</sys:String>
+    <sys:String x:Key="Panel.MethodSheet">Method sheet</sys:String>
+    <sys:String x:Key="Panel.Derivation">Derivation</sys:String>
+    <sys:String x:Key="Panel.EnterResult">Enter result</sys:String>
+    <sys:String x:Key="Panel.LaboratoryReport">Laboratory report</sys:String>
+    <sys:String x:Key="Panel.PatientHistory">Patient history</sys:String>
+    <sys:String x:Key="Panel.Statistics.ByMonth">By month</sys:String>
+    <sys:String x:Key="Panel.Statistics.BySex">By sex</sys:String>
+    <sys:String x:Key="Panel.Statistics.BySubGroup">By sub-group</sys:String>
+    <sys:String x:Key="Panel.TestDefinitions">Test definitions</sys:String>
+    <sys:String x:Key="Panel.ReferenceRanges">Reference ranges</sys:String>
+    <sys:String x:Key="Panel.ClinicalConstants">Clinical constants</sys:String>
+    <sys:String x:Key="Panel.UnitsAndConversions">Units and conversions</sys:String>
+    <sys:String x:Key="Panel.Abbreviations">Abbreviations</sys:String>
+    <sys:String x:Key="Panel.SubGroups">Sub-groups</sys:String>
+    <sys:String x:Key="Panel.CustomTestGroups">Custom test groups</sys:String>
+    <sys:String x:Key="Panel.CustomGroups">Custom Groups</sys:String>
+    <sys:String x:Key="Panel.CustomTestGroupName">Custom test group name</sys:String>
+    <sys:String x:Key="Panel.Cultures">Cultures</sys:String>
+    <sys:String x:Key="Panel.Antibiotics">Antibiotics</sys:String>
+    <sys:String x:Key="Panel.Farms">Farms</sys:String>
+    <sys:String x:Key="Panel.ReferringParties">Referring parties</sys:String>
+    <sys:String x:Key="Panel.TreatingPhysicians">Treating physicians</sys:String>
+    <sys:String x:Key="Panel.PriceLists">Price lists</sys:String>
+
+    <!-- Commands -->
+    <sys:String x:Key="Command.Save">Save</sys:String>
+    <sys:String x:Key="Command.Search">Search</sys:String>
+    <sys:String x:Key="Command.Edit">Edit</sys:String>
+    <sys:String x:Key="Command.Print">Print</sys:String>
+    <sys:String x:Key="Command.Clear">Clear</sys:String>
+    <sys:String x:Key="Command.Delete">Delete</sys:String>
+    <sys:String x:Key="Command.Confirm">Confirm</sys:String>
+    <sys:String x:Key="Command.Exit">Exit</sys:String>
+    <sys:String x:Key="Command.Logout">Log out</sys:String>
+    <sys:String x:Key="Command.Login">Login</sys:String>
+    <sys:String x:Key="Command.All">All</sys:String>
+    <sys:String x:Key="Command.AddAllTestsInGroup">Add all tests in group</sys:String>
+    <sys:String x:Key="Command.AddSelectTest">Add select test</sys:String>
+    <sys:String x:Key="Command.PendingOnly">Pending only</sys:String>
+    <sys:String x:Key="Command.DeriveHaematocrit">Haematocrit</sys:String>
+    <sys:String x:Key="Command.DeriveHaemoglobinPercentage">Haemoglobin %</sys:String>
+    <sys:String x:Key="Command.DeriveSensitivityIndex">Sensitivity index</sys:String>
+    <sys:String x:Key="Command.DeriveProthrombinControl">Prothrombin control</sys:String>
+    <sys:String x:Key="Command.Refresh">Refresh</sys:String>
+    <sys:String x:Key="Command.Add">Add</sys:String>
+    <sys:String x:Key="Command.Apply">Apply</sys:String>
+    <sys:String x:Key="Command.Open">Open</sys:String>
+    <sys:String x:Key="Command.Register">Register</sys:String>
+    <sys:String x:Key="Command.OrderTests">Order tests</sys:String>
+    <sys:String x:Key="Command.EnterResult">Enter result</sys:String>
+    <sys:String x:Key="Command.Review">Review</sys:String>
+    <sys:String xmlns:sys="clr-namespace:System;assembly=mscorlib" x:Key="Command.HandOver">Hand over</sys:String>
+    <sys:String x:Key="Command.Barcode">Barcode</sys:String>
+    <sys:String x:Key="Command.History">Patient history</sys:String>
+    <sys:String x:Key="Command.FollowUpCase">Follow up cases</sys:String>
+    <sys:String x:Key="Command.SendOut">Send-out</sys:String>
+    <sys:String x:Key="Command.EnterAndIssue">Enter result and issue report</sys:String>
+    <sys:String x:Key="Command.PrintIdCard">Print identity card</sys:String>
+    <sys:String x:Key="Command.RefreshReferenceRange">Refresh reference range</sys:String>
+    <sys:String x:Key="Command.IssuePatientReport">Issue patient report</sys:String>
+    <sys:String x:Key="Command.ConsolidatedReport">Consolidated report</sys:String>
+    <sys:String x:Key="Command.PrintWorkSheet">Print work sheet</sys:String>
+
+    <!-- Column headers -->
+    <sys:String x:Key="Column.TestName">Test Name</sys:String>
+    <sys:String x:Key="Column.TestAbbreviation">Test Abbreviation</sys:String>
+    <sys:String x:Key="Column.Result">Result</sys:String>
+    <sys:String x:Key="Column.Status">Status</sys:String>
+    <sys:String x:Key="Column.Classification">Classification</sys:String>
+    <sys:String x:Key="Column.Unit">Unit</sys:String>
+    <sys:String x:Key="Column.LowOrHigh">L or H</sys:String>
+    <sys:String x:Key="Column.NormalRange">Normal Ranges</sys:String>
+    <sys:String x:Key="Column.CriticalRange">Critical Range</sys:String>
+    <sys:String x:Key="Column.Verified">Verified</sys:String>
+    <sys:String x:Key="Column.Requested">Requested</sys:String>
+    <sys:String x:Key="Column.Reviewed">Reviewed</sys:String>
+    <sys:String x:Key="Column.HandedOver">Handed over</sys:String>
+    <sys:String x:Key="Column.NextAction">Next action</sys:String>
+    <sys:String x:Key="Column.Rate">Rate</sys:String>
+    <sys:String x:Key="Column.Year">Year</sys:String>
+    <sys:String x:Key="Column.OutPrice">External price</sys:String>
+    <sys:String x:Key="Column.OutPriceBeforeDiscount">External price before discount</sys:String>
+    <sys:String x:Key="Column.SendOut">Send-out</sys:String>
+    <sys:String x:Key="Column.Printed">Printed</sys:String>
+    <sys:String x:Key="Column.Range">Normal range</sys:String>
+    <sys:String x:Key="Column.Amount">Amount</sys:String>
+    <sys:String x:Key="Column.Date">Date</sys:String>
+    <sys:String x:Key="Column.Code">Code</sys:String>
+    <sys:String x:Key="Column.Name">Name</sys:String>
+    <sys:String x:Key="Column.Total">Total</sys:String>
+    <sys:String x:Key="Column.Paid">Paid</sys:String>
+    <sys:String x:Key="Column.Discount">Discount</sys:String>
+    <sys:String x:Key="Column.Currency">Currency</sys:String>
+    <sys:String x:Key="Column.Operator">Operator</sys:String>
+    <sys:String x:Key="Column.SequenceNumber">Sequence number</sys:String>
+    <sys:String x:Key="Column.Category">Category</sys:String>
+    <sys:String x:Key="Column.Permissions">Permissions</sys:String>
+    <sys:String x:Key="Column.SampleType">Sample type</sys:String>
+    <sys:String x:Key="Column.DestinationLab">Destination laboratory</sys:String>
+
+    <!--
+        Column headings the catalogue, the parties and the report-setup views
+        use. These keys were asked for by the views but were never defined, so
+        the screens that use them could not be opened.
+    -->
+    <sys:String x:Key="Column.SimpleName">Simple Name</sys:String>
+    <sys:String x:Key="Column.SubGroupCode">Sub-group Code</sys:String>
+    <sys:String x:Key="Column.SubGroupName">Sub-group Name</sys:String>
+    <sys:String x:Key="Column.PatientPrice">Patient Price</sys:String>
+    <sys:String x:Key="Column.TestCode">Test Code</sys:String>
+    <sys:String x:Key="Column.SexScope">Sex Scope</sys:String>
+    <sys:String x:Key="Column.AgeUnit">Age Unit</sys:String>
+    <sys:String x:Key="Field.AgeFrom">Age from</sys:String>
+    <sys:String x:Key="Field.AgeTo">Age to</sys:String>
+    <sys:String x:Key="Field.ConstantGroup">Constant group</sys:String>
+    <sys:String x:Key="Field.ConstantSlot">Constant slot</sys:String>
+    <sys:String x:Key="Field.ConstantValue">Constant value</sys:String>
+    <sys:String x:Key="Column.Abbreviation">Abbreviation</sys:String>
+    <sys:String x:Key="Column.ArabicName">Arabic Name</sys:String>
+    <sys:String x:Key="Column.Phone">Phone</sys:String>
+    <sys:String x:Key="Column.PrinterRole">Printer Role</sys:String>
+    <sys:String x:Key="Column.PrinterName">Printer Name</sys:String>
+
+    <!-- Field labels -->
+    <sys:String x:Key="Field.OperatorName">Operator name</sys:String>
+    <sys:String x:Key="Field.Password">Password</sys:String>
+    <sys:String x:Key="Field.CurrentPassword">Current password</sys:String>
+    <sys:String x:Key="Field.NewPassword">New password</sys:String>
+    <sys:String x:Key="Field.RoleCaption">Role caption</sys:String>
+    <sys:String x:Key="Field.IsActive">Active</sys:String>
+    <sys:String x:Key="Field.IsAdministrator">Administrator</sys:String>
+    <sys:String x:Key="Field.SearchTerm">Search term</sys:String>
+    <sys:String x:Key="Field.From">From</sys:String>
+    <sys:String x:Key="Field.To">To</sys:String>
+    <sys:String x:Key="Field.DestinationDirectory">Destination directory</sys:String>
+    <sys:String x:Key="Field.PrinterName">Printer name</sys:String>
+    <sys:String x:Key="Field.PrinterRole">Printer role</sys:String>
+    <sys:String x:Key="Field.PaperSize">Paper size</sys:String>
+    <sys:String x:Key="Field.GlobalHeaderText">Global header text</sys:String>
+    <sys:String x:Key="Field.GlobalHeaderSecondaryText">Global secondary header text</sys:String>
+    <sys:String x:Key="Field.FooterText">Footer text</sys:String>
+    <sys:String x:Key="Field.LeftMargin">Left margin</sys:String>
+    <sys:String x:Key="Field.RightMargin">Right margin</sys:String>
+    <sys:String x:Key="Field.TopMargin">Top margin</sys:String>
+    <sys:String x:Key="Field.BottomMargin">Bottom margin</sys:String>
+    <sys:String x:Key="Field.BackgroundColour">Background colour</sys:String>
+    <sys:String x:Key="Field.DoctorSignature">Doctor's signature</sys:String>
+    <sys:String x:Key="Field.DoctorName">Dr. Doctor's Name</sys:String>
+    <sys:String x:Key="Field.ThanksText">Thanks</sys:String>
+    <sys:String x:Key="Field.LabLogoPath">Laboratory logo file</sys:String>
+    <sys:String x:Key="Field.ReportLogoPath">Report logo file</sys:String>
+    <sys:String x:Key="Field.LogoWidth">Logo width in pixels</sys:String>
+    <sys:String x:Key="Field.LogoHeight">Logo height in pixels</sys:String>
+    <sys:String x:Key="Field.HeadingMode">Report heading</sys:String>
+    <sys:String x:Key="Field.DefaultAccountType">Default account type</sys:String>
+    <sys:String x:Key="Field.DefaultCurrencyCode">Default currency</sys:String>
+    <sys:String x:Key="Field.Unit">Unit</sys:String>
+    <sys:String x:Key="Field.ConnectionReceiptHeader">Connection receipt header</sys:String>
+    <sys:String x:Key="Field.ConnectionReceiptFooter">Connection receipt footer</sys:String>
+    <sys:String x:Key="Field.ReportSequenceStart">Report sequence origin</sys:String>
+    <sys:String x:Key="Field.IsBarcodeAutoCreated">Create a barcode for every order</sys:String>
+    <sys:String x:Key="Field.IsWorkSheetPrinted">Print work sheets automatically</sys:String>
+    <sys:String x:Key="Field.HistoryDisplayMode">History display mode</sys:String>
+
+    <!-- Sample types — English in the legacy product, both in the Arabic panel and in the catalogue -->
+    <sys:String x:Key="Sample.Blood">Blood</sys:String>
+    <sys:String x:Key="Sample.Urine">Urine</sys:String>
+    <sys:String x:Key="Sample.Stool">Stool</sys:String>
+    <sys:String x:Key="Sample.Serum">Serum</sys:String>
+    <sys:String x:Key="Sample.CSF">CSF</sys:String>
+
+    <!-- Report category -->
+    <sys:String x:Key="Category.Contracts">Contracts</sys:String>
+    <sys:String x:Key="Category.Free">Free</sys:String>
+    <sys:String x:Key="Category.Individual">Individual</sys:String>
+    <sys:String x:Key="Category.LabToLab">Lab To Lab</sys:String>
+
+    <sys:String x:Key="Column.State">State</sys:String>
+    <sys:String x:Key="Column.Notes">Notes</sys:String>
+    <sys:String x:Key="Column.Sequence">Sequence</sys:String>
+    <sys:String x:Key="Column.Dispatched">Dispatched</sys:String>
+    <sys:String x:Key="Column.Settled">Settled</sys:String>
+    <sys:String x:Key="Column.Organism">Organism</sys:String>
+    <sys:String x:Key="Column.Symbol">Symbol</sys:String>
+    <sys:String x:Key="Column.Meaning">Meaning</sys:String>
+    <sys:String x:Key="Column.Factor">Factor</sys:String>
+    <sys:String x:Key="Column.FromUnit">From unit</sys:String>
+    <sys:String x:Key="Column.ToUnit">To unit</sys:String>
+    <sys:String x:Key="Column.EventType">Event</sys:String>
+    <sys:String x:Key="Column.OccurredAt">Occurred at</sys:String>
+    <sys:String x:Key="Column.Period">Period</sys:String>
+    <sys:String x:Key="Column.Count">Count</sys:String>
+    <sys:String x:Key="Column.PrintedAt">Printed at</sys:String>
+    <sys:String x:Key="Field.SexScope">Sex scope</sys:String>
+    <sys:String x:Key="Field.AgeUnit">Age unit</sys:String>
+    <sys:String x:Key="Field.LowLimit">Lower limit</sys:String>
+    <sys:String x:Key="Field.HighLimit">Upper limit</sys:String>
+    <sys:String x:Key="Field.TestCode">Test code</sys:String>
+    <sys:String x:Key="Field.TestName">Test name</sys:String>
+    <sys:String x:Key="Field.SimpleName">Simple name</sys:String>
+    <sys:String x:Key="Field.SubGroupCode">Sub-group code</sys:String>
+    <sys:String x:Key="Field.PatientPrice">Patient price</sys:String>
+    <sys:String x:Key="Field.LabPrice">Laboratory price</sys:String>
+    <sys:String x:Key="Field.OtherLabPrice">External laboratory price</sys:String>
+    <sys:String x:Key="Field.SampleType">Sample type</sys:String>
+    <sys:String x:Key="Field.Abbreviation">Abbreviation</sys:String>
+    <sys:String x:Key="Field.ArabicName">Arabic name</sys:String>
+    <sys:String x:Key="Field.SubGroupName">Sub-group name</sys:String>
+    <sys:String x:Key="Field.UnitName">Unit name</sys:String>
+    <sys:String x:Key="Field.Factor">Factor</sys:String>
+    <sys:String x:Key="Field.Text">Text</sys:String>
+    <sys:String x:Key="Field.Meaning">Meaning</sys:String>
+    <sys:String x:Key="Field.Identifier">Identifier</sys:String>
+    <sys:String x:Key="Field.OrderId">Order identifier</sys:String>
+    <sys:String x:Key="Field.PatientId">Patient identifier</sys:String>
+    <sys:String x:Key="Field.OrderTestId">Order test identifier</sys:String>
+    <sys:String x:Key="Field.TestCodeValue">Test code</sys:String>
+    <sys:String x:Key="Field.CultureId">Culture identifier</sys:String>
+    <sys:String x:Key="Field.Organism">Organism</sys:String>
+    <sys:String x:Key="Field.AntibioticSymbol">Antibiotic symbol</sys:String>
+    <sys:String x:Key="Field.Reading">Reading</sys:String>
+    <sys:String x:Key="Field.FarmName">Farm name</sys:String>
+    <sys:String x:Key="Field.FarmId">Farm identifier</sys:String>
+    <sys:String x:Key="Field.IssuedAmount">Issued amount</sys:String>
+    <sys:String x:Key="Field.ReceivedAmount">Received amount</sys:String>
+    <sys:String x:Key="Field.Amount">Amount</sys:String>
+    <sys:String x:Key="Field.PaymentType">Payment type</sys:String>
+    <sys:String x:Key="Field.ReferringPartyCode">Referring party code</sys:String>
+    <sys:String x:Key="Field.TreatingPhysicianCode">Treating physician code</sys:String>
+    <sys:String x:Key="Field.PriceListName">Price list name</sys:String>
+    <sys:String x:Key="Field.PhysicianCode">Physician code</sys:String>
+    <sys:String x:Key="Field.PhysicianName">Physician name</sys:String>
+    <sys:String x:Key="Field.Phone">Phone</sys:String>
+    <sys:String x:Key="Field.ResultValue">Result value</sys:String>
+    <sys:String x:Key="Field.ResultUnit">Result unit</sys:String>
+    <sys:String x:Key="Field.Comment">Comment</sys:String>
+    <sys:String x:Key="Field.SampleTakenOutsideLab">Sample taken outside lab</sys:String>
+    <sys:String x:Key="Field.CopyCount">Number of copies</sys:String>
+    <sys:String x:Key="Field.ReferringLaboratory">Referring laboratory</sys:String>
+    <sys:String x:Key="Panel.PrintSettings">Print settings</sys:String>
+    <sys:String x:Key="Panel.ReviewVerification">Review and verification</sys:String>
+    <sys:String x:Key="Panel.DocumentBranding">Document branding</sys:String>
+    <sys:String x:Key="Panel.Cases">Cases</sys:String>
+    <sys:String x:Key="Panel.OpenCasesOnly">Open cases only</sys:String>
+    <sys:String x:Key="Panel.PrintAuditTrail">Print audit trail</sys:String>
+    <sys:String x:Key="Panel.Statistics.ByYear">Patient count by year</sys:String>
+    <sys:String x:Key="Panel.Statistics.ByMonthAndSex">Patient count by month and sex</sys:String>
+    <sys:String x:Key="Panel.Statistics.RequestRate">Request rate by test group</sys:String>
+    <sys:String x:Key="Panel.Statistics.SamplesByYear">Samples by year</sys:String>
+    <sys:String x:Key="Field.AdditionalResult">Additional result</sys:String>
+    <sys:String x:Key="Field.Slot">Slot</sys:String>
+    <sys:String x:Key="Field.DestinationLaboratory">Destination laboratory</sys:String>
+    <sys:String x:Key="Field.OutPrice">External price</sys:String>
+    <sys:String x:Key="Field.OutPriceBeforeDiscount">External price before discount</sys:String>
+    <sys:String x:Key="Field.Hemoglobin">Haemoglobin</sys:String>
+    <sys:String x:Key="Field.AgeYears">Age in years</sys:String>
+    <sys:String x:Key="Field.PatientProthrombinTime">Patient prothrombin time</sys:String>
+    <sys:String x:Key="Field.ControlProthrombinTime">Control prothrombin time</sys:String>
+    <sys:String x:Key="Field.NormalProthrombinTime">Normal prothrombin time</sys:String>
+    <sys:String x:Key="Field.ControlIndex">Control index</sys:String>
+    <sys:String x:Key="Field.ControlTime">Control time</sys:String>
+    <sys:String x:Key="Field.NumeratorTestCode">Numerator test code</sys:String>
+    <sys:String x:Key="Field.DenominatorTestCode">Denominator test code</sys:String>
+    <sys:String x:Key="Field.PicturePath">Picture file</sys:String>
+    <sys:String x:Key="Field.PageNumber">Page</sys:String>
+    <sys:String x:Key="Field.PageSize">Page size</sys:String>
+    <sys:String x:Key="Field.ReportTitle">Report title</sys:String>
+
+    <sys:String x:Key="Panel.StockTake">Stock take</sys:String>
+    <sys:String x:Key="Panel.StockTakeScope">Are the collections from the patients of the period only?</sys:String>
+    <sys:String x:Key="Panel.WorkSheets">Work sheets</sys:String>
+    <sys:String x:Key="Panel.Reports">Reports</sys:String>
+
+    <!--
+        The patient panel.
+
+        The patient panel is the surface on which the operator captures the
+        identity of the patient. The reference system shows it in Arabic, and
+        the Arabic wording of each of its labels is authorised by
+        Docs/ui-labels-verified.md. These keys are the English wording of the
+        same labels: the panel shows the wording of the language the operator
+        has chosen, and the Arabic dictionary carries the approved Arabic for
+        each of them.
+    -->
+    <sys:String x:Key="PatientPanel.Title">Patient data</sys:String>
+    <sys:String x:Key="PatientPanel.ReservationNumber">Reservation number</sys:String>
+    <sys:String x:Key="PatientPanel.RequestNumber">Request number</sys:String>
+    <sys:String x:Key="PatientPanel.Time">Time</sys:String>
+    <sys:String x:Key="PatientPanel.RecordStatus">Record status</sys:String>
+    <sys:String x:Key="PatientPanel.Name">Name</sys:String>
+    <sys:String x:Key="PatientPanel.Sex">Sex</sys:String>
+    <sys:String x:Key="PatientPanel.Age">Age</sys:String>
+    <sys:String x:Key="PatientPanel.Years">Years</sys:String>
+    <sys:String x:Key="PatientPanel.Unit">Unit</sys:String>
+    <sys:String x:Key="PatientPanel.Address">Address</sys:String>
+    <sys:String x:Key="PatientPanel.Notes">Notes</sys:String>
+    <sys:String x:Key="PatientPanel.PhoneNumber">Phone number</sys:String>
+    <sys:String x:Key="PatientPanel.AccountHolderName">Account holder name</sys:String>
+    <sys:String x:Key="PatientPanel.Transfer">Transfer</sys:String>
+    <sys:String x:Key="PatientPanel.NotificationState">Notification state</sys:String>
+    <sys:String x:Key="PatientPanel.RequestedTests">Requested tests</sys:String>
+    <sys:String x:Key="PatientPanel.ReferringParty">Referring party</sys:String>
+    <sys:String x:Key="PatientPanel.Barcode">Barcode</sys:String>
+
+    <!--
+        The clinical-knowledge panels of the catalogue administration workspace.
+
+        The workspace carries the clinical knowledge the laboratory maintains
+        for itself: the outcome vocabulary of its qualitative tests, the
+        coagulation calibration of its own reagents, the way it obtains a
+        haematocrit, the clinical rules the laboratory system knows about and
+        the physiological conditions that qualify its reference ranges.
+
+        The wording of these labels is the wording the verified label source
+        records. Where it records no wording of its own for one of them, the
+        wording it does record for the same idea is carried instead: the
+        outcome vocabulary is the vocabulary of the results of a test, the
+        method is the way of working, the manufacturer is named and the
+        designation of a model or a product is a symbol.
+    -->
+    <sys:String x:Key="Panel.TestOutcomes">Test outcomes</sys:String>
+    <sys:String x:Key="Panel.PhysiologicalConditions">Physiological conditions</sys:String>
+    <sys:String x:Key="Field.Classification">Classification</sys:String>
+    <sys:String x:Key="Field.DisplayOrder">Display order</sys:String>
+    <sys:String x:Key="Field.Method">Method</sys:String>
+    <sys:String x:Key="Field.InstrumentManufacturer">Instrument manufacturer</sys:String>
+    <sys:String x:Key="Field.InstrumentModel">Instrument model</sys:String>
+    <sys:String x:Key="Field.ReagentManufacturer">Reagent manufacturer</sys:String>
+    <sys:String x:Key="Field.ReagentProduct">Reagent product</sys:String>
+
+    <!--
+        The commercial chain of the laboratory: the discount granted on an
+        account, the extra charge the cash desk adds to it, the kind of a
+        party on the register, the ceiling of the discount an operator may
+        grant, the patient's visibility in the accounting and the gate that
+        refuses a print before the account is settled.
+    -->
+    <sys:String x:Key="Field.DiscountPercent">Discount percent</sys:String>
+    <sys:String x:Key="Field.ExtraCharge">Extra charge</sys:String>
+    <sys:String x:Key="Field.ExtraChargeComment">Extra charge comment</sys:String>
+    <sys:String x:Key="Field.PartyKind">Party kind</sys:String>
+    <sys:String x:Key="Field.MaximumDiscount">Maximum discount</sys:String>
+    <sys:String x:Key="Field.IsHiddenFromAccounting">Hidden from accounting</sys:String>
+    <sys:String x:Key="Field.IsSettlementRequiredForPrinting">Settlement required before printing</sys:String>
+    <sys:String x:Key="Command.Deactivate">Deactivate</sys:String>
+    <sys:String x:Key="Command.Activate">Activate</sys:String>
+    <sys:String x:Key="Field.InternalPassword">Internal password</sys:String>
+    <sys:String x:Key="Field.InstalledPrinters">Installed printers</sys:String>
+    <sys:String x:Key="Panel.TestComments">Test comments</sys:String>
+    <sys:String x:Key="Panel.MedicalBackground">Medical background</sys:String>
+    <sys:String x:Key="Panel.ClinicalContent">Clinical content</sys:String>
+    <sys:String x:Key="Field.CommentText">Comment text</sys:String>
+    <sys:String x:Key="Field.CorrectionFactor">Correction factor</sys:String>
+    <sys:String x:Key="Field.CorrectionExpression">Correction expression</sys:String>
+    <sys:String x:Key="Field.GroupCode">Group code</sys:String>
+    <sys:String x:Key="Field.Treatment">Treatment</sys:String>
+    <sys:String x:Key="Field.Imaging">Imaging</sys:String>
+    <sys:String x:Key="Field.AntibioticDisplayMode">Antibiotic attribute</sys:String>
+    <sys:String x:Key="Field.ReportTemplate">Report template</sys:String>
+    <sys:String x:Key="Command.AddGroup">Add group</sys:String>
+    <sys:String x:Key="Command.RemoveTest">Remove test</sys:String>
+    <sys:String x:Key="Command.InsertComment">Insert comment</sys:String>
+
+    <sys:String x:Key="Field.DocumentKind">Document</sys:String>
+
+
+    <!--
+        The runtime messages of the application.
+    -->
+    <sys:String x:Key="Msg.CultureIdentifierOrganismRequired">A culture identifier and an organism are required.</sys:String>
+    <sys:String x:Key="Msg.DestinationLaboratoryRequired">A destination laboratory is required.</sys:String>
+    <sys:String x:Key="Msg.FarmNameRequired">A farm name is required.</sys:String>
+    <sys:String x:Key="Msg.NamePasswordRequired">A name and a password are required.</sys:String>
+    <sys:String x:Key="Msg.PartyCodePartyNameRequired">A party code and a party name are required.</sys:String>
+    <sys:String x:Key="Msg.PatientRequired">A patient is required.</sys:String>
+    <sys:String x:Key="Msg.PatientNameRequired">A patient name is required.</sys:String>
+    <sys:String x:Key="Msg.PhysicianNameRequired">A physician name is required.</sys:String>
+    <sys:String x:Key="Msg.PriceListNameTestRequired">A price list name and a test are required.</sys:String>
+    <sys:String x:Key="Msg.PriceListNameRequired">A price list name is required.</sys:String>
+    <sys:String x:Key="Msg.ReportTitleRequired">A report title is required.</sys:String>
+    <sys:String x:Key="Msg.ResultValueRequired">A result value is required.</sys:String>
+    <sys:String x:Key="Msg.SubGroupNameRequired">A sub-group name is required.</sys:String>
+    <sys:String x:Key="Msg.TestCodeRequired">A test code is required.</sys:String>
+    <sys:String x:Key="Msg.TestGroupNameRequired">A test group name is required.</sys:String>
+    <sys:String x:Key="Msg.TestRequired">A test is required.</sys:String>
+    <sys:String x:Key="Msg.TestNameSimpleNameRequired">A test name and a simple name are required.</sys:String>
+    <sys:String x:Key="Msg.UnitNameConversionFactorSupplied">A unit name or a conversion factor must be supplied.</sys:String>
+    <sys:String x:Key="Msg.AbbreviationMeaningRequired">An abbreviation and its meaning are required.</sys:String>
+    <sys:String x:Key="Msg.AdministratorHoldsEveryPermissionThroughAdministratorFlagClearFlagInsteadAssigningPermissions">An administrator holds every permission through the administrator flag. Clear the flag instead of assigning permissions.</sys:String>
+    <sys:String x:Key="Msg.AdministratorHoldsEveryPermissionThroughAdministratorFlagClearFlagInsteadRemovingPermissions">An administrator holds every permission through the administrator flag. Clear the flag instead of removing permissions.</sys:String>
+    <sys:String x:Key="Msg.AntibioticSymbolRequired">An antibiotic symbol is required.</sys:String>
+    <sys:String x:Key="Msg.OperatorRequired">An operator is required.</sys:String>
+    <sys:String x:Key="Msg.OperatorNameRequired">An operator name is required.</sys:String>
+    <sys:String x:Key="Msg.OrderRequired">An order is required.</sys:String>
+    <sys:String x:Key="Msg.LeastOneColumnNameRequired">At least one column name is required.</sys:String>
+    <sys:String x:Key="Msg.ChooseDestinationDirectory">Choose a destination directory first.</sys:String>
+    <sys:String x:Key="Msg.ChoosePictureFile">Choose a picture file first.</sys:String>
+    <sys:String x:Key="Msg.ChoosePeriodReport">Choose the period of the report first.</sys:String>
+    <sys:String x:Key="Msg.CommissionCommissionCommissionAmountCommissionCurrencyCode">Commission: {0} {1}.</sys:String>
+    <sys:String x:Key="Msg.ConfirmRemovalEveryPermission">Confirm the removal of every permission first.</sys:String>
+    <sys:String x:Key="Msg.EnterLeastOneOrderIdentifier">Enter at least one order identifier.</sys:String>
+    <sys:String x:Key="Msg.EnterCodesTwoTestsValueDerived">Enter the codes of the two tests the value is derived from.</sys:String>
+    <sys:String x:Key="Msg.EveryPermissionOperatorNameRemoved">Every permission of {0} was removed.</sys:String>
+    <sys:String x:Key="Msg.PermissionSelectedUseClearAllOperationRemoveEveryPermission">No permission is selected. Use the clear-all operation to remove every permission.</sys:String>
+    <sys:String x:Key="Msg.OpenOrderPatient">Open the order of the patient first.</sys:String>
+    <sys:String x:Key="Msg.OpenPatient">Open the patient first.</sys:String>
+    <sys:String x:Key="Msg.ReadyPrintDestinationDirectory">Ready to print to {0}.</sys:String>
+    <sys:String x:Key="Msg.RegisterOpenPatient">Register or open a patient first.</sys:String>
+    <sys:String x:Key="Msg.RegisterPatientAllocatingOrderIdentifier">Register the patient before allocating the order identifier.</sys:String>
+    <sys:String x:Key="Msg.SelectCoagulationConfiguration">Select a coagulation configuration first.</sys:String>
+    <sys:String x:Key="Msg.SelectGroup">Select a group first.</sys:String>
+    <sys:String x:Key="Msg.SelectHaematocritConfiguration">Select a haematocrit configuration first.</sys:String>
+    <sys:String x:Key="Msg.SelectPatient">Select a patient first.</sys:String>
+    <sys:String x:Key="Msg.SelectPayment">Select a payment first.</sys:String>
+    <sys:String x:Key="Msg.SelectPhysiologicalCondition">Select a physiological condition first.</sys:String>
+    <sys:String x:Key="Msg.SelectReferenceRange">Select a reference range first.</sys:String>
+    <sys:String x:Key="Msg.SelectRequest">Select a request first.</sys:String>
+    <sys:String x:Key="Msg.SelectTest">Select a test first.</sys:String>
+    <sys:String x:Key="Msg.SelectTestReport">Select a test in the report first.</sys:String>
+    <sys:String x:Key="Msg.SelectOperator">Select an operator first.</sys:String>
+    <sys:String x:Key="Msg.SelectOutcome">Select an outcome first.</sys:String>
+    <sys:String x:Key="Msg.SelectLeastOneTestGroup">Select at least one test for the group.</sys:String>
+    <sys:String x:Key="Msg.SelectLeastOneTest">Select at least one test.</sys:String>
+    <sys:String x:Key="Msg.SelectResultDerivedValueWritten">Select the result the derived value is written into.</sys:String>
+    <sys:String x:Key="Msg.SignAdministeringOperatorsLaboratory">Sign in before administering the operators of the laboratory.</sys:String>
+    <sys:String x:Key="Msg.Signed">Signed in.</sys:String>
+    <sys:String x:Key="Msg.SubGroupCreatedCodeCreated">Sub-group {0} was created.</sys:String>
+    <sys:String x:Key="Msg.TestGroupCreatedCodeCreated">Test group {0} was created.</sys:String>
+    <sys:String x:Key="Msg.TestCreatedCodeCreated">Test {0} was created.</sys:String>
+    <sys:String x:Key="Msg.TestUpdatedCodeUpdated">Test {0} was updated.</sys:String>
+    <sys:String x:Key="Msg.AbbreviationCreated">The abbreviation was created.</sys:String>
+    <sys:String x:Key="Msg.AccountSelectedOperatorNameProtectedCannotModified">The account {0} is protected and cannot be modified.</sys:String>
+    <sys:String x:Key="Msg.AdditionalResultSaved">The additional result was saved.</sys:String>
+    <sys:String x:Key="Msg.AntibioticSaved">The antibiotic was saved.</sys:String>
+    <sys:String x:Key="Msg.AppearanceLaboratorySaved">The appearance of the laboratory was saved.</sys:String>
+    <sys:String x:Key="Msg.AttendanceEventRecorded">The attendance event was recorded.</sys:String>
+    <sys:String x:Key="Msg.BarcodeGenerated">The barcode was generated.</sys:String>
+    <sys:String x:Key="Msg.CoagulationConfigurationCoagulationNameCreated">The coagulation configuration '{0}' was created.</sys:String>
+    <sys:String x:Key="Msg.CoagulationConfigurationSelectedCoagulationProfileNameApproved">The coagulation configuration '{0}' was approved.</sys:String>
+    <sys:String x:Key="Msg.CodePhysiologicalConditionRequired">The code of the physiological condition is required.</sys:String>
+    <sys:String x:Key="Msg.CommentDeleted">The comment was deleted.</sys:String>
+    <sys:String x:Key="Msg.CommentInserted">The comment was inserted.</sys:String>
+    <sys:String x:Key="Msg.CommentSaved">The comment was saved.</sys:String>
+    <sys:String x:Key="Msg.ConnectionReceiptSaved">The connection receipt was saved.</sys:String>
+    <sys:String x:Key="Msg.CorrectionFactorSaved">The correction factor was saved.</sys:String>
+    <sys:String x:Key="Msg.CultureRecorded">The culture was recorded.</sys:String>
+    <sys:String x:Key="Msg.CurrentPasswordRequired">The current password is required.</sys:String>
+    <sys:String x:Key="Msg.DefaultAccountTypeRequired">The default account type is required.</sys:String>
+    <sys:String x:Key="Msg.DefaultAccountTypeSaved">The default account type was saved.</sys:String>
+    <sys:String x:Key="Msg.DerivedValueWrittenResult">The derived value was written into the result.</sys:String>
+    <sys:String x:Key="Msg.DescriptionDayExaminationRequired">The description and the day of the examination are required.</sys:String>
+    <sys:String x:Key="Msg.DiscountGrantedOrderWorthAmountsAmountDueAmountsCurrencyCode">The discount was granted. The order is worth {0} {1}.</sys:String>
+    <sys:String x:Key="Msg.DispositionRecorded">The disposition was recorded.</sys:String>
+    <sys:String x:Key="Msg.ExaminationRecorded">The examination was recorded.</sys:String>
+    <sys:String x:Key="Msg.ExtraChargeGreaterZero">The extra charge must be greater than zero.</sys:String>
+    <sys:String x:Key="Msg.ExtraChargeAddedOrderWorthAmountsAmountDueAmountsCurrencyCode">The extra charge was added. The order is worth {0} {1}.</sys:String>
+    <sys:String x:Key="Msg.FarmResultRecorded">The farm result was recorded.</sys:String>
+    <sys:String x:Key="Msg.HaematocritConfigurationHaematocritNameCreated">The haematocrit configuration '{0}' was created.</sys:String>
+    <sys:String x:Key="Msg.HaematocritConfigurationSelectedHaematocritProfileNameApproved">The haematocrit configuration '{0}' was approved.</sys:String>
+    <sys:String x:Key="Msg.HeaderFooterSaved">The header and footer were saved.</sys:String>
+    <sys:String x:Key="Msg.InternalAccessVerified">The internal access was verified.</sys:String>
+    <sys:String x:Key="Msg.InternalPasswordRequired">The internal password is required.</sys:String>
+    <sys:String x:Key="Msg.InternalPasswordSaved">The internal password was saved.</sys:String>
+    <sys:String x:Key="Msg.InternationalNormalisedRatioRatioValueValue">The international normalised ratio is {0}.</sys:String>
+    <sys:String x:Key="Msg.LaboratoryDoesPrintWorkSheetsSwitchSettingLaboratorySettings">The laboratory does not print work sheets. Switch the setting on in the laboratory settings.</sys:String>
+    <sys:String x:Key="Msg.LaboratorySettingsCouldRead">The laboratory settings could not be read.</sys:String>
+    <sys:String x:Key="Msg.LaboratorySettingsSaved">The laboratory settings were saved.</sys:String>
+    <sys:String x:Key="Msg.NameExpressionCorrectionFactorRequired">The name and the expression of the correction factor are required.</sys:String>
+    <sys:String x:Key="Msg.NameCoagulationConfigurationRequired">The name of the coagulation configuration is required.</sys:String>
+    <sys:String x:Key="Msg.NameHaematocritConfigurationRequired">The name of the haematocrit configuration is required.</sys:String>
+    <sys:String x:Key="Msg.NamePersonWhoApprovesConfigurationRequired">The name of the person who approves the configuration is required.</sys:String>
+    <sys:String x:Key="Msg.NamePersonWhoApprovesOutcomeRequired">The name of the person who approves the outcome is required.</sys:String>
+    <sys:String x:Key="Msg.NamePhysiologicalConditionRequired">The name of the physiological condition is required.</sys:String>
+    <sys:String x:Key="Msg.NameTreatmentRequired">The name of the treatment is required.</sys:String>
+    <sys:String x:Key="Msg.NewPasswordRequired">The new password is required.</sys:String>
+    <sys:String x:Key="Msg.OperationCouldCompleted">The operation could not be completed.</sys:String>
+    <sys:String x:Key="Msg.OperatorCreatedNameCreated">The operator {0} was created.</sys:String>
+    <sys:String x:Key="Msg.OperatorUpdatedNameUpdated">The operator {0} was updated.</sys:String>
+    <sys:String x:Key="Msg.OrderIdentifierExactlyOrderIdentifierLengthCharactersLong">The order identifier is exactly {0} characters long.</sys:String>
+    <sys:String x:Key="Msg.OrderIdentifierAllocated">The order identifier was allocated.</sys:String>
+    <sys:String x:Key="Msg.OutcomeOutcomeTextAmended">The outcome '{0}' was amended.</sys:String>
+    <sys:String x:Key="Msg.OutcomeOutcomeTextSavedTestOutcomeTestCode">The outcome '{0}' was saved for test {1}.</sys:String>
+    <sys:String x:Key="Msg.OutcomeSelectedOutcomeOutcomeTextApproved">The outcome '{0}' was approved.</sys:String>
+    <sys:String x:Key="Msg.OutcomeVocabularyTestOutcomeTestCodeRead">The outcome vocabulary of test {0} was read.</sys:String>
+    <sys:String x:Key="Msg.PanelCleared">The panel was cleared.</sys:String>
+    <sys:String x:Key="Msg.PatientOpen">The patient is open.</sys:String>
+    <sys:String x:Key="Msg.PatientRegistered">The patient was registered.</sys:String>
+    <sys:String x:Key="Msg.PatientWorkSheetWrittenDestinationDirectoryPatientSheetRowCountRowS">The patient work sheet was written to {0} ({1} row(s)).</sys:String>
+    <sys:String x:Key="Msg.PaymentAmended">The payment was amended.</sys:String>
+    <sys:String x:Key="Msg.PaymentDeleted">The payment was deleted.</sys:String>
+    <sys:String x:Key="Msg.PaymentRecorded">The payment was recorded.</sys:String>
+    <sys:String x:Key="Msg.PermissionsOperatorNameAssigned">The permissions of {0} were assigned.</sys:String>
+    <sys:String x:Key="Msg.PhysiologicalConditionCodeAmended">The physiological condition '{0}' was amended.</sys:String>
+    <sys:String x:Key="Msg.PhysiologicalConditionCodeCreated">The physiological condition '{0}' was created.</sys:String>
+    <sys:String x:Key="Msg.PictureAttached">The picture was attached.</sys:String>
+    <sys:String x:Key="Msg.PreviousVisitValueRequestDateYyyyMMDdSelected">The previous visit of {0:yyyy-MM-dd} is selected.</sys:String>
+    <sys:String x:Key="Msg.PriceListEntrySaved">The price list entry was saved.</sys:String>
+    <sys:String x:Key="Msg.PriceListWrittenLastPrintedPath">The price list was written to {0}.</sys:String>
+    <sys:String x:Key="Msg.RecordModifiedAnotherUserReloadTryAgain">The record was modified by another user. Reload and try again.</sys:String>
+    <sys:String x:Key="Msg.ReferenceRangeCreated">The reference range was created.</sys:String>
+    <sys:String x:Key="Msg.ReferenceRangeUpdated">The reference range was updated.</sys:String>
+    <sys:String x:Key="Msg.ReferenceRangesLoaded">{0} reference range(s) were loaded.</sys:String>
+    <sys:String x:Key="Msg.ClinicalConstantSaved">The clinical constant was saved.</sys:String>
+    <sys:String x:Key="Msg.ReferenceRangeAgeUnitDoesNotMatchCatalogue">The age of the patient is recorded in a unit that no reference range of this analyte is expressed in, so no range could be selected. Record the date of birth, or record the age in the unit the ranges are expressed in, so that the range that applies to the patient can be selected.</sys:String>
+    <sys:String x:Key="Msg.ClinicalConstantGroupRequired">A constant group must be named.</sys:String>
+    <sys:String x:Key="Msg.ClinicalConstantSlotOutOfRange">A constant slot must be between 1 and {0}.</sys:String>
+    <sys:String x:Key="Msg.ClinicalConstantHaematocritFactorMustBePositive">The haemoglobin-to-haematocrit factor must be a number greater than zero. Leave the slot empty to withhold the derived haematocrit.</sys:String>
+    <sys:String x:Key="Msg.DerivationHaematocritFactorNotConfigured">This derived value is unavailable: the laboratory has not configured the haemoglobin-to-haematocrit factor the derivation depends on. The factor is held in slot 1 of the constant group CBCCONS, and the laboratory configures it in the catalogue administration.</sys:String>
+    <sys:String x:Key="Msg.ReferringPartySaved">The referring party was saved.</sys:String>
+    <sys:String x:Key="Msg.ReportLayoutSaved">The report layout was saved.</sys:String>
+    <sys:String x:Key="Msg.ReportPatientAvailableBuild">The report of the patient is not available in this build.</sys:String>
+    <sys:String x:Key="Msg.ReportWrittenLastPrintedPath">The report was written to {0}.</sys:String>
+    <sys:String x:Key="Msg.RequestValid">The request is not valid.</sys:String>
+    <sys:String x:Key="Msg.RequestSettled">The request was settled.</sys:String>
+    <sys:String x:Key="Msg.ResultReviewed">The result was reviewed.</sys:String>
+    <sys:String x:Key="Msg.ResultSaved">The result was saved.</sys:String>
+    <sys:String x:Key="Msg.ResultsHanded">The results were handed over.</sys:String>
+    <sys:String x:Key="Msg.SampleDispatched">The sample was dispatched.</sys:String>
+    <sys:String x:Key="Msg.SendOutRequestCreated">The send-out request was created.</sys:String>
+    <sys:String x:Key="Msg.SignedOperatorPermittedPerformAction">The signed-in operator is not permitted to perform this action.</sys:String>
+    <sys:String x:Key="Msg.TestAlreadyReport">The test is already in the report.</sys:String>
+    <sys:String x:Key="Msg.TestWorkSheetWrittenDestinationDirectoryTestSheetRowCountRowS">The test work sheet was written to {0} ({1} row(s)).</sys:String>
+    <sys:String x:Key="Msg.TextCommentRequired">The text of the comment is required.</sys:String>
+    <sys:String x:Key="Msg.TreatingPhysicianSaved">The treating physician was saved.</sys:String>
+    <sys:String x:Key="Msg.TreatmentRecorded">The treatment was recorded.</sys:String>
+    <sys:String x:Key="Msg.UnitsSaved">The units were saved.</sys:String>
+    <sys:String x:Key="Msg.WordingOutcomeRequired">The wording of the outcome is required.</sys:String>
+    <sys:String x:Key="Msg.SelectedRolePrinterBound">The {0} printer was bound.</sys:String>
+    <sys:String x:Key="Msg.TransferLeastOneTestReport">Transfer at least one test to the report.</sys:String>
+    <sys:String x:Key="Msg.CasesCountCaseSPeriod">{0} case(s) in the period.</sys:String>
+    <sys:String x:Key="Msg.HistorySheetsCountPreviousVisitSPatient">{0} previous visit(s) for the patient.</sys:String>
+    <sys:String x:Key="Msg.InstalledPrintersCountPrinterSInstalledWorkstation">{0} printer(s) installed on this workstation.</sys:String>
+    <sys:String x:Key="Msg.PatientReportTestsCountTestSReport">{0} test(s) in the report.</sys:String>
+    <sys:String x:Key="Msg.PerformanceReviewedResultCountReviewedResultSPeriod">{0} reviewed result(s) in the period.</sys:String>
+    <sys:String x:Key="Msg.StatisticsPatientCountPatientSPeriod">{0} patient(s) in the period.</sys:String>
+    <sys:String x:Key="Msg.StockTakeOrderCountOrderSPeriod">{0} order(s) in the period.</sys:String>
+    <sys:String x:Key="Msg.StockTakeOrderCountOrderSScope">{0} order(s) in the scope.</sys:String>
+    <sys:String x:Key="Msg.StockTakeSendOutCountSentOutSampleSPeriod">{0} sent-out sample(s) in the period.</sys:String>
+    <sys:String x:Key="Msg.TestGroupTestsCountTestSSelected">{0} test(s) selected.</sys:String>
+    <sys:String x:Key="Msg.CasesCountOpenCaseS">{0} open case(s).</sys:String>
+    <sys:String x:Key="Msg.CensusTestCountTestSCensusTotalExecutionsExecutionSPeriod">{0} test(s), {1} execution(s) in the period.</sys:String>
+    <sys:String x:Key="Msg.ConditionsCountPhysiologicalConditionS">{0} physiological condition(s).</sys:String>
+    <sys:String x:Key="Msg.CulturesCountCultureS">{0} culture(s).</sys:String>
+    <sys:String x:Key="Msg.DefinitionsCountClinicalRuleS">{0} clinical rule(s).</sys:String>
+    <sys:String x:Key="Msg.MembersLengthTestSGroupOrdered">{0} test(s) of the group were ordered.</sys:String>
+    <sys:String x:Key="Msg.NotFoundEntityNameFound">{0} was not found.</sys:String>
+    <sys:String x:Key="Msg.OperatorsCountOperatorS">{0} operator(s).</sys:String>
+    <sys:String x:Key="Msg.OrderedCountTestSOrdered">{0} test(s) ordered.</sys:String>
+    <sys:String x:Key="Msg.ProfileReferenceRangesCountReferenceRangeS">{0} reference range(s).</sys:String>
+    <sys:String x:Key="Msg.ProfilesProfilesCountCoagulationConfigurationS">{0} coagulation configuration(s).</sys:String>
+    <sys:String x:Key="Msg.ProfilesProfilesCountHaematocritConfigurationS">{0} haematocrit configuration(s).</sys:String>
+    <sys:String x:Key="Msg.RequestsCountSendOutRequestS">{0} send-out request(s).</sys:String>
+    <sys:String x:Key="Msg.ResultTotalCountAttendanceRecordS">{0} attendance record(s).</sys:String>
+    <sys:String x:Key="Msg.ResultTotalCountAuditRecordS">{0} audit record(s).</sys:String>
+    <sys:String x:Key="Msg.ResultTotalCountPatientSFound">{0} patient(s) found.</sys:String>
+    <sys:String x:Key="Msg.ResultTotalCountTestSCatalogue">{0} test(s) in the catalogue.</sys:String>
+    <sys:String x:Key="Msg.SummariesCountAttendanceDaySDerived">{0} attendance day(s) derived.</sys:String>
+
+    <!-- The about screen and the support information of the workstation. -->
+    <sys:String x:Key="Screen.About">About this build</sys:String>
+    <sys:String x:Key="Field.Version">Version</sys:String>
+    <sys:String x:Key="Field.BuildDate">Build date</sys:String>
+    <sys:String x:Key="Field.DatabaseName">Laboratory database</sys:String>
+    <sys:String x:Key="Field.DatabaseServer">Database server</sys:String>
+    <sys:String x:Key="Field.DiagnosticLog">Diagnostic log</sys:String>
+    <sys:String x:Key="Field.ConfigurationFile">Configuration file</sys:String>
+    <sys:String x:Key="Field.SupportFile">Support file</sys:String>
+    <sys:String x:Key="Command.WriteSupportFile">Write support information</sys:String>
+    <sys:String x:Key="Msg.SupportInformationWritten">The support information was written to {0}.</sys:String>
+    <sys:String x:Key="Msg.SupportInformationFailed">The support information could not be written: {0}</sys:String>
+    <sys:String x:Key="Msg.ConfigurationInvalid">The laboratory is not configured</sys:String>
+    <sys:String x:Key="Msg.UnexpectedStartupFailure">The laboratory could not be opened: {0}</sys:String>
+
+
+    <!-- The messages of the branches of a status confirmation. -->
+    <sys:String x:Key="Msg.InvoiceProducedAmountDueCurrencyCode">The invoice was produced. Amount due: {0} {1}.</sys:String>
+    <sys:String x:Key="Msg.InvoiceWrittenToPath">The invoice was written to {0}.</sys:String>
+    <sys:String x:Key="Msg.EmptyReportProduced">The empty report was produced.</sys:String>
+    <sys:String x:Key="Msg.EmptyReportWrittenToPath">The empty report was written to {0}.</sys:String>
+    <sys:String x:Key="Msg.YourPasswordChanged">Your password was changed.</sys:String>
+    <sys:String x:Key="Msg.PasswordOfOperatorNameReset">The password of {0} was reset.</sys:String>
+    <sys:String x:Key="Msg.ReferringPartyActivated">The referring party was activated.</sys:String>
+    <sys:String x:Key="Msg.ReferringPartyDeactivated">The referring party was deactivated.</sys:String>
+    <sys:String x:Key="Msg.PatientHiddenFromAccounting">The patient is hidden from the accounting.</sys:String>
+    <sys:String x:Key="Msg.PatientCountedInAccounting">The patient is counted in the accounting.</sys:String>
+    <sys:String x:Key="Msg.TestAndResultRemovedFromOrder">The test and its result were removed from the order.</sys:String>
+    <sys:String x:Key="Msg.TestRemovedFromOrder">The test was removed from the order.</sys:String>
+    <sys:String x:Key="Msg.ReferenceRangeRefreshed">The reference range was refreshed.</sys:String>
+    <sys:String x:Key="Msg.ReferenceRangeIsNowRange">The reference range is now {0}.</sys:String>
+    <sys:String x:Key="Msg.IdentityCardProduced">The identity card was produced.</sys:String>
+    <sys:String x:Key="Msg.IdentityCardWrittenToPath">The identity card was written to {0}.</sys:String>
+    <sys:String x:Key="Msg.PatientReportProduced">The patient report was produced.</sys:String>
+    <sys:String x:Key="Msg.PatientReportWrittenToPath">The patient report was written to {0}.</sys:String>
+    <sys:String x:Key="Msg.PatientReportDocumentProduced">The report of the patient was produced.</sys:String>
+    <sys:String x:Key="Msg.PatientReportDocumentWrittenToPath">The report of the patient was written to {0}.</sys:String>
+    <sys:String x:Key="Msg.PatientHistoryProduced">The history of the patient was produced.</sys:String>
+    <sys:String x:Key="Msg.PatientHistoryWrittenToPath">The history of the patient was written to {0}.</sys:String>
+    <sys:String x:Key="Msg.ConsolidatedReportProducedForCountOrders">The consolidated report was produced for {0} order(s).</sys:String>
+    <sys:String x:Key="Msg.ConsolidatedReportWrittenToPath">The consolidated report was written to {0}.</sys:String>
+    <sys:String x:Key="Msg.TestAlreadyFirstInReport">The test is already first in the report.</sys:String>
+    <sys:String x:Key="Msg.TestAlreadyLastInReport">The test is already last in the report.</sys:String>
+    <sys:String x:Key="Msg.InvoiceWrittenToPathAmountDueCurrencyCode">The invoice was written to {0}. Amount due: {1} {2}.</sys:String>
+    <sys:String x:Key="Msg.SignInFailed">The operator name or the password is incorrect.</sys:String>
+    <sys:String x:Key="Msg.DerivationAwaitingClinicalApproval">This derived value is unavailable: the laboratory has not yet approved the formula or the constant it depends on, and clinical approval is pending.</sys:String>
+    <sys:String x:Key="Msg.CoagulationConfigurationPending">No approved coagulation configuration of this laboratory applies to the result, and the formula and the constant the ratio depends on are pending clinical approval.</sys:String>
+    <sys:String x:Key="Msg.CoagulationConfigurationMissing">No approved coagulation configuration of this laboratory applies to the result. The laboratory has to approve a configuration that carries the sensitivity index and the mean normal prothrombin time.</sys:String>
+    <sys:String x:Key="Msg.CoagulationConfigurationsDisagree">{0} approved coagulation configurations apply to the result and they disagree about the sensitivity index or the mean normal prothrombin time. The laboratory has to say which lot produced the result.</sys:String>
+    <sys:String x:Key="Msg.HaematocritMethodNotConfigured">This laboratory has not configured how the haematocrit is obtained, so no haematocrit is derived.</sys:String>
+    <sys:String x:Key="Msg.HaematocritConfigurationNotApproved">The haematocrit configuration of this laboratory has not been approved, so no haematocrit is derived.</sys:String>
+    <sys:String x:Key="Msg.HaematocritConfigurationNotValidAtResult">The haematocrit configuration of this laboratory is not valid at the moment of the result, so no haematocrit is derived.</sys:String>
+    <sys:String x:Key="Msg.HaematocritMeasuredByAnalyser">The analyser of this laboratory measures the haematocrit and the technologist enters it, so no haematocrit is derived.</sys:String>
+    <sys:String x:Key="Msg.HaematocritEnteredByHand">This laboratory measures the haematocrit and enters it by hand, so no haematocrit is derived.</sys:String>
+    <sys:String x:Key="Msg.HaematocritNeedsRedCellCountAndVolume">The haematocrit of this laboratory is derived from the red cell count and the mean corpuscular volume, so both measurements have to be entered.</sys:String>
+    <sys:String x:Key="Msg.HaematocritNeedsHaemoglobin">The haematocrit of this laboratory is derived from the haemoglobin, so the haemoglobin has to be entered.</sys:String>
+    <sys:String x:Key="Msg.HaematocritHasNoMultiplier">The haematocrit configuration of this laboratory carries no multiplier, so no haematocrit is derived.</sys:String>
+    <sys:String x:Key="Msg.HaematocritMethodUnknown">The way this laboratory obtains the haematocrit is not known, so no haematocrit is derived.</sys:String>
+
+    <!-- The screen-level permission gate (F-44). The refusal names the
+         permission that is missing, so that the operator knows what to ask
+         for. -->
+    <sys:String x:Key="Msg.ScreenNotPermitted">This screen was not opened: your account does not hold the permission '{0}'.</sys:String>
+    <sys:String x:Key="Msg.ScreenNotPermittedSeveral">This screen was not opened: your account does not hold any of the permissions '{0}'.</sys:String>
+
+    <!-- The name of each permission, in the language of the operator. -->
+    <sys:String x:Key="Permission.RegisterPatient">Register a patient</sys:String>
+    <sys:String x:Key="Permission.EditPatient">Amend a patient record</sys:String>
+    <sys:String x:Key="Permission.SearchPatients">Search for a patient</sys:String>
+    <sys:String x:Key="Permission.OrderTests">Order tests</sys:String>
+    <sys:String x:Key="Permission.EnterResults">Enter a result</sys:String>
+    <sys:String x:Key="Permission.ReviewResults">Review a result</sys:String>
+    <sys:String x:Key="Permission.PrintReports">Print a report</sys:String>
+    <sys:String x:Key="Permission.HandOverResults">Hand over results and settle the account</sys:String>
+    <sys:String x:Key="Permission.ManageTestCatalogue">Maintain the test catalogue</sys:String>
+    <sys:String x:Key="Permission.ManageReferenceRanges">Maintain the reference ranges</sys:String>
+    <sys:String x:Key="Permission.ManagePricing">Maintain prices and price lists</sys:String>
+    <sys:String x:Key="Permission.ManageOperators">Maintain operators and permissions</sys:String>
+    <sys:String x:Key="Permission.ViewStatistics">View the statistics</sys:String>
+    <sys:String x:Key="Permission.ManageSettings">Change the laboratory settings and the printers</sys:String>
+    <sys:String x:Key="Permission.ManageAccounting">Run the accounting and the stock take</sys:String>
+
+    <!-- The discovery of the laboratory server (P10-03). -->
+    <sys:String x:Key="Shell.Server">SERVER</sys:String>
+    <sys:String x:Key="Msg.LaboratoryServerNotFound">No laboratory server was found on this network. The laboratory is reached either by the SQL Server Browser (UDP 1434), or by the connection profile '{0}' that names its address.</sys:String>
+</ResourceDictionary>

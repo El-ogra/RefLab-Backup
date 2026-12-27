@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RunSettings>
+
+  <!--
+    The settings of the test run of Ref Lab.
+
+    The two parts that matter are the collection of the code coverage and the
+    exclusion of the generated migrations from it.
+
+    The migrations of Entity Framework Core are generated code: they are
+    written by the tool, they are never edited by hand, and they are executed
+    rather than called. Counting their lines in the coverage of
+    RefLab.Infrastructure turns a figure of 97 per cent into a figure that
+    says nothing about the code the laboratory actually runs. They are
+    therefore excluded, and the coverage that is reported is the coverage of
+    the code that is written by hand.
+  -->
+  <DataCollectionRunSettings>
+    <DataCollectors>
+      <DataCollector friendlyName="XPlat code coverage">
+        <Configuration>
+          <Format>cobertura</Format>
+          <ExcludeByFile>**/Migrations/**/*.cs</ExcludeByFile>
+          <ExcludeByFile>**/*ModelSnapshot.cs</ExcludeByFile>
+          <ExcludeByAttribute>Obsolete,GeneratedCodeAttribute,CompilerGeneratedAttribute</ExcludeByAttribute>
+          <IncludeTestAssembly>false</IncludeTestAssembly>
+          <SkipAutoProps>true</SkipAutoProps>
+          <UseSourceLink>false</UseSourceLink>
+        </Configuration>
+      </DataCollector>
+    </DataCollectors>
+  </DataCollectionRunSettings>
+
+  <RunConfiguration>
+    <MaxCpuCount>1</MaxCpuCount>
+  </RunConfiguration>
+
+</RunSettings>

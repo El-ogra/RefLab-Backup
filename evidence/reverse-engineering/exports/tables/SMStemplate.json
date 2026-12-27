@@ -1,0 +1,46 @@
+{
+  "table": "SMStemplate",
+  "source_file": "F:\\REAL_LAB_COPY\\real lab system\\RL_CD2019Access\\bin\\Patients.mdb",
+  "source_sha256": "98D51F5294496E03F352FF329F099572915CCB2E670C1F143D6BA368EEE898A3",
+  "extracted_with": "Microsoft.ACE.OLEDB.12.0 (read-only) via ADO; ADOX for metadata",
+  "redaction_policy": "v3: credentials by column name (redacted); telephones by column name (masked); patient identifiers by value shape (exactly 13 digits, any column) (pseudonymised)",
+  "records_expected": 8,
+  "records_exported": 8,
+  "records_failed": 0,
+  "error": "",
+  "columns": [],
+  "rows": [
+    {
+      "templatenum": 1,
+      "smstext": "معمل المعمل لاتكثر من تناول الفول"
+    },
+    {
+      "templatenum": 2,
+      "smstext": "يمكنك الان التوجة لمعمل المعمل لإستلام نتائج التحاليل شكرا لثقاتكم بنا"
+    },
+    {
+      "templatenum": 3,
+      "smstext": "حرصا منا على دقة نتيجة تحليلكم لدينا يرجي التوجة للمعمل المعمل لأخذ عينة اخري"
+    },
+    {
+      "templatenum": 4,
+      "smstext": "بشري لعملائنا الكرام الان فى معمل المعمل تحليل اليورن ب جنية واحد فقط"
+    },
+    {
+      "templatenum": 5,
+      "smstext": "بشري لعملائنا الكرام الان فى معمل المعمل جهاز عد خلايا الدم الصيني رقم واحد فى مصر"
+    },
+    {
+      "templatenum": 6,
+      "smstext": "الان يمكنك عمل تحليل شامل لك و 2 من عائلتك بسعر ؟؟ مع تحيات معمل المعمل"
+    },
+    {
+      "templatenum": 7,
+      "smstext": "يهنئ معمل المعمل الامة العربية بحلول عيد وكل عام"
+    },
+    {
+      "templatenum": 8,
+      "smstext": "السيد الدكتور فلان شكرا لثقتكم بنا معمل المعمل للتحاليل الطبية مع تمنياتنا بالتوفيق للجميع"
+    }
+  ]
+}

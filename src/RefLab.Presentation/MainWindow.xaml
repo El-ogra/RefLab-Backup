@@ -1,0 +1,261 @@
+<Window x:Class="RefLab.Presentation.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Ref Lab"
+        Width="1360"
+        Height="860"
+        MinWidth="1100"
+        MinHeight="700"
+        Background="{StaticResource SurfaceBrush}"
+        FontFamily="{StaticResource UiFontFamily}"
+        FontSize="{StaticResource UiFontSize}">
+
+    <Window.InputBindings>
+        <KeyBinding Key="F7" Command="{Binding NavigateCommand}" CommandParameter="SendOut" />
+        <KeyBinding Key="Back" Command="{Binding BackCommand}" />
+    </Window.InputBindings>
+
+    <DockPanel>
+
+        <!-- The module toolbar: the legacy product carried the same strip across every window. -->
+        <Border DockPanel.Dock="Top" Style="{StaticResource ChromePanelStyle}">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0" Orientation="Horizontal">
+                    <TextBlock Text="{DynamicResource App.Title}"
+                               Foreground="White"
+                               FontSize="16"
+                               FontWeight="SemiBold"
+                               VerticalAlignment="Center"
+                               Margin="4,0,18,0" />
+
+                    <Button Content="{DynamicResource Screen.PatientWork}"
+                            Style="{StaticResource ActionButtonStyle}"
+                            Command="{Binding NavigateCommand}"
+                            CommandParameter="PatientWork" />
+                    <Button Content="{DynamicResource Screen.TestCatalogue}"
+                            Style="{StaticResource ActionButtonStyle}"
+                            Command="{Binding NavigateCommand}"
+                            CommandParameter="TestCatalogue" />
+                    <Button Content="{DynamicResource Screen.CatalogueAdministration}"
+                            Style="{StaticResource ActionButtonStyle}"
+                            Command="{Binding NavigateCommand}"
+                            CommandParameter="CatalogueAdministration" />
+                    <Button Content="{DynamicResource Screen.SendOut}"
+                            Style="{StaticResource ActionButtonStyle}"
+                            Command="{Binding NavigateCommand}"
+                            CommandParameter="SendOut" />
+                    <Button Content="{DynamicResource Screen.Microbiology}"
+                            Style="{StaticResource ActionButtonStyle}"
+                            Command="{Binding NavigateCommand}"
+                            CommandParameter="Microbiology" />
+                    <Button Content="{DynamicResource Screen.Accounting}"
+                            Style="{StaticResource ActionButtonStyle}"
+                            Command="{Binding NavigateCommand}"
+                            CommandParameter="Accounting" />
+                    <Button Content="{DynamicResource Screen.PartiesPricing}"
+                            Style="{StaticResource ActionButtonStyle}"
+                            Command="{Binding NavigateCommand}"
+                            CommandParameter="PartiesPricing" />
+                    <Button Content="{DynamicResource Screen.ReportSetup}"
+                            Style="{StaticResource ActionButtonStyle}"
+                            Command="{Binding NavigateCommand}"
+                            CommandParameter="ReportSetup" />
+                    <Button Content="{DynamicResource Screen.LaboratorySettings}"
+                            Style="{StaticResource ActionButtonStyle}"
+                            Command="{Binding NavigateCommand}"
+                            CommandParameter="LaboratorySettings" />
+                    <!-- The operator administration screen is only
+                         reachable once an operator has signed in. The
+                         application layer gates the operations behind it as
+                         well, so the restriction does not rest on this
+                         control alone. -->
+                    <Button Content="{DynamicResource Screen.OperatorAdministration}"
+                            Style="{StaticResource ActionButtonStyle}"
+                            IsEnabled="{Binding IsAuthenticated}"
+                            Command="{Binding NavigateCommand}"
+                            CommandParameter="OperatorAdministration" />
+                    <Button Content="{DynamicResource Screen.Statistics}"
+                            Style="{StaticResource ActionButtonStyle}"
+                            Command="{Binding NavigateCommand}"
+                            CommandParameter="Statistics" />
+                    <Button Content="{DynamicResource Screen.Audit}"
+                            Style="{StaticResource ActionButtonStyle}"
+                            Command="{Binding NavigateCommand}"
+                            CommandParameter="Audit" />
+                    <Button Content="{DynamicResource Screen.Reception}"
+                            Style="{StaticResource ActionButtonStyle}"
+                            Command="{Binding NavigateCommand}"
+                            CommandParameter="Reception" />
+                </StackPanel>
+
+                <StackPanel Grid.Column="2" Orientation="Horizontal">
+                    <TextBlock Text="{Binding OperatorName}"
+                               Foreground="White"
+                               VerticalAlignment="Center"
+                               Margin="0,0,10,0" />
+
+                    <!--
+                        The about screen names the build that is installed
+                        and the laboratory it is attached to, and it writes
+                        the support information the laboratory is asked for
+                        when it calls for help.
+                    -->
+                    <Button Content="{DynamicResource Screen.About}"
+                            Style="{StaticResource ActionButtonStyle}"
+                            Command="{Binding NavigateCommand}"
+                            CommandParameter="About" />
+
+                    <Button Content="{DynamicResource Command.Logout}"
+                            Style="{StaticResource PrimaryActionButtonStyle}"
+                            Command="{Binding SignOutCommand}" />
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- The status strip -->
+        <Border DockPanel.Dock="Bottom" Style="{StaticResource DeepChromePanelStyle}">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <ProgressBar Grid.Column="0"
+                             Width="120"
+                             Height="12"
+                             Margin="0,0,10,0"
+                             IsIndeterminate="True"
+                             Visibility="{Binding IsBusy, Converter={StaticResource BoolToVisibility}}"
+                             Foreground="{StaticResource AccentBrush}" />
+
+                <TextBlock Grid.Column="1"
+                           Text="{Binding ErrorMessage}"
+                           Foreground="{StaticResource DangerBrush}"
+                           VerticalAlignment="Center" />
+
+                <!--
+                    The operator and database strip.
+
+                    The laboratory's own screens carry the signed-in operator
+                    and the database they work against in a permanent strip,
+                    so that the operator can always see who is signed in and
+                    which database the work is going into.
+                -->
+                <StackPanel Grid.Column="2" Orientation="Horizontal">
+                    <TextBlock Foreground="White"
+                               VerticalAlignment="Center"
+                               Margin="10,0,2,0">
+                        <Run Text="{DynamicResource Shell.UserName}" />
+                        <Run Text=" :" />
+                    </TextBlock>
+                    <TextBlock Text="{Binding OperatorName}"
+                               Foreground="White"
+                               VerticalAlignment="Center"
+                               Margin="0,0,14,0" />
+
+                    <TextBlock Foreground="White"
+                               VerticalAlignment="Center"
+                               Margin="0,0,2,0">
+                        <Run Text="{DynamicResource Shell.LastLogin}" />
+                        <Run Text=" :" />
+                    </TextBlock>
+                    <TextBlock Text="{Binding LastSignInText}"
+                               Foreground="White"
+                               VerticalAlignment="Center"
+                               Margin="0,0,14,0" />
+
+                    <TextBlock Text="{DynamicResource Shell.Database}"
+                               Foreground="White"
+                               VerticalAlignment="Center"
+                               Margin="0,0,2,0" />
+
+                    <!--
+                        The laboratory the workstation is attached to. The
+                        operator always sees which database the work is
+                        going into.
+                    -->
+                    <TextBlock Text="{Binding DatabaseText}"
+                               Foreground="White"
+                               VerticalAlignment="Center"
+                               Margin="0,0,14,0" />
+
+                    <!--
+                        The server the laboratory database is held on. The
+                        workstation names the server it has found, so that
+                        the operator always sees which laboratory the work
+                        is going into.
+                    -->
+                    <TextBlock Foreground="White"
+                               VerticalAlignment="Center"
+                               Margin="10,0,2,0">
+                        <Run Text="{DynamicResource Shell.Server}" />
+                        <Run Text=" :" />
+                    </TextBlock>
+
+                    <TextBlock Text="{Binding ServerText}"
+                               Foreground="White"
+                               VerticalAlignment="Center"
+                               Margin="0,0,14,0" />
+
+                    <TextBlock Foreground="White"
+                               VerticalAlignment="Center"
+                               Margin="0,0,2,0">
+                        <Run Text="{DynamicResource Shell.Today}" />
+                        <Run Text=" :" />
+                    </TextBlock>
+                    <TextBlock Text="{Binding TodayText}"
+                               Foreground="White"
+                               VerticalAlignment="Center"
+                               Margin="0,0,10,0" />
+
+                    <!--
+                        The build that is installed. The strip of the shell
+                        names it, so that a customer can be told which build
+                        is on the machine and a support engineer can
+                        establish it without opening the about screen.
+                    -->
+                    <TextBlock Text="{Binding VersionText}"
+                               Foreground="White"
+                               VerticalAlignment="Center"
+                               Margin="0,0,10,0" />
+
+                    <TextBlock Text="{Binding StatusMessage}"
+                               Foreground="White"
+                               VerticalAlignment="Center"
+                               Margin="0,0,4,0" />
+
+                    <!--
+                        The language of the interface.
+
+                        The selector changes the text of the interface and
+                        nothing else. The clinical catalogue, the reference
+                        ranges, the results and the units of measurement are
+                        clinical data and stay in English whatever the
+                        operator chooses here.
+                    -->
+                    <TextBlock Text="{DynamicResource Shell.Language}"
+                               Foreground="White"
+                               VerticalAlignment="Center"
+                               Margin="8,0,4,0" />
+                    <ComboBox Style="{StaticResource LabComboBoxStyle}"
+                              Width="110"
+                              VerticalAlignment="Center"
+                              ItemsSource="{Binding LanguageValues}"
+                              SelectedItem="{Binding LanguageValue}" />
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- The navigation region: one screen at a time. -->
+        <ContentControl Grid.Column="0"
+                        Content="{Binding CurrentView}"
+                        Background="{StaticResource SurfaceBrush}" />
+    </DockPanel>
+</Window>

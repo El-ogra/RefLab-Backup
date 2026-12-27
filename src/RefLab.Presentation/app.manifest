@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<assembly manifestVersion="1.0" xmlns="urn:schemas-microsoft-com:asm.v1">
+  <assemblyIdentity version="1.0.0.0" name="RefLab.Presentation" />
+
+  <compatibility xmlns="urn:schemas-microsoft-com:compatibility.v1">
+    <application>
+      <!--
+        Windows 10 and Windows 11 are the supported systems of the
+        laboratory (decision 2 of the release strategy). The declaration
+        below tells the operating system that the application understands the
+        compatibility behaviour of both.
+      -->
+      <supportedOS Id="{8e0f7a12-bfb3-4fe8-b9a5-48fd50a15a9a}" /> <!-- Windows 10 and Windows 11 -->
+    </application>
+  </compatibility>
+
+  <application xmlns="urn:schemas-microsoft-com:asm.v3">
+    <windowsSettings>
+      <!--
+        The per-monitor second version of the DPI awareness is declared
+        here. Without it the application is system-DPI aware, which means
+        that a workstation that drives a laboratory monitor of a different
+        scale than the one of its laptop renders the interface blurred, and
+        that the parts of a window that cross the boundary between two
+        monitors are scaled wrongly and their controls are cut off.
+
+        The laboratory is used on ordinary office desktops, and those are
+        very often a laptop with an external monitor of a different scale,
+        so the application asks for the per-monitor awareness and leaves the
+        scaling of the windows to the operating system.
+      -->
+      <dpiAwareness xmlns="http://schemas.microsoft.com/SMI/2016/WindowsSettings">PerMonitorV2</dpiAwareness>
+      <dpiAware xmlns="http://schemas.microsoft.com/SMI/2005/WindowsSettings">true/pm</dpiAware>
+    </windowsSettings>
+  </application>
+
+  <trustInfo xmlns="urn:schemas-microsoft-com:asm.v2">
+    <security>
+      <requestedPrivileges xmlns="urn:schemas-microsoft-com:asm.v3">
+        <!--
+          The workstation is launched by the operator and runs with the
+          rights of that operator. It asks for nothing: the installer is the
+          part that needs the rights of an administrator, and it asks for
+          them itself.
+        -->
+        <requestedExecutionLevel level="asInvoker" uiAccess="false" />
+      </requestedPrivileges>
+    </security>
+  </trustInfo>
+</assembly>

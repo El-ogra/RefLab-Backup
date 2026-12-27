@@ -1,0 +1,116 @@
+<UserControl x:Class="RefLab.Presentation.Views.OperatorAdministrationView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="clr-namespace:RefLab.Presentation.ViewModels"
+             d:DataContext="{d:DesignInstance Type=vm:OperatorAdministrationViewModel}"
+             mc:Ignorable="d"
+             Background="{StaticResource SurfaceBrush}">
+
+    <DockPanel>
+        <Border DockPanel.Dock="Top" Style="{StaticResource ChromePanelStyle}">
+            <TextBlock Text="{DynamicResource Screen.OperatorAdministration}"
+                       Foreground="White"
+                       FontSize="16"
+                       FontWeight="SemiBold"
+                       VerticalAlignment="Center" />
+        </Border>
+
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <Grid Margin="8">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <DockPanel Grid.Column="0" Margin="0,0,8,0">
+                    <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal">
+                        <Button Content="{DynamicResource Command.Refresh}" Style="{StaticResource ActionButtonStyle}" Command="{Binding LoadCommand}" />
+                    </StackPanel>
+                    <DataGrid Style="{StaticResource LabDataGridStyle}" ItemsSource="{Binding Operators}" SelectedItem="{Binding SelectedOperator, Mode=TwoWay}">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="{DynamicResource Column.Name}" Binding="{Binding Name}" Width="*" />
+                            <DataGridTextColumn Header="{DynamicResource Column.Code}" Binding="{Binding RoleCaption}" Width="140" />
+                            <DataGridTextColumn Header="{DynamicResource Column.Status}" Binding="{Binding IsActive}" Width="70" />
+                            <!-- The administrator flag is shown in the register,
+                                 because it is the flag that grants the
+                                 authority and not the permission list. -->
+                            <DataGridTextColumn Header="{DynamicResource Field.IsAdministrator}" Binding="{Binding IsAdministrator}" Width="90" />
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </DockPanel>
+
+                <StackPanel Grid.Column="1">
+                    <TextBlock Text="{DynamicResource Field.OperatorName}" Style="{StaticResource BaseTextStyle}" />
+                    <TextBox Style="{StaticResource LabTextBoxStyle}" Text="{Binding Name, UpdateSourceTrigger=PropertyChanged}" />
+                    <TextBlock Text="{DynamicResource Field.Password}" Style="{StaticResource BaseTextStyle}" />
+                    <TextBox Style="{StaticResource LabTextBoxStyle}" Text="{Binding Password, UpdateSourceTrigger=PropertyChanged}" />
+                    <TextBlock Text="{DynamicResource Field.RoleCaption}" Style="{StaticResource BaseTextStyle}" />
+                    <TextBox Style="{StaticResource LabTextBoxStyle}" Text="{Binding RoleCaption, UpdateSourceTrigger=PropertyChanged}" />
+                    <CheckBox Style="{StaticResource LabCheckBoxStyle}" Content="{DynamicResource Field.IsAdministrator}" IsChecked="{Binding IsAdministrator}" />
+                    <CheckBox Style="{StaticResource LabCheckBoxStyle}" Content="{DynamicResource Field.IsActive}" IsChecked="{Binding IsActive}" />
+                    <TextBlock Text="{DynamicResource Field.MaximumDiscount}" Style="{StaticResource BaseTextStyle}" />
+                    <TextBox Style="{StaticResource LabTextBoxStyle}" Text="{Binding MaximumDiscountPercent, UpdateSourceTrigger=PropertyChanged}" />
+
+                    <!--
+                        The internal password of the laboratory.
+
+                        It is the second lock on this window and on the
+                        stock-take window. It is verified once per session,
+                        and an operator who carries no internal password is
+                        not gated at all.
+                    -->
+                    <TextBlock Text="{DynamicResource Field.InternalPassword}" Style="{StaticResource BaseTextStyle}" />
+                    <TextBox Style="{StaticResource LabTextBoxStyle}" Text="{Binding InternalPassword, UpdateSourceTrigger=PropertyChanged}" />
+                    <Button Content="{DynamicResource Command.Confirm}" Style="{StaticResource ActionButtonStyle}" Command="{Binding VerifyInternalAccessCommand}" />
+                    <TextBox Style="{StaticResource LabTextBoxStyle}" Text="{Binding SecurityWord, UpdateSourceTrigger=PropertyChanged}" />
+                    <Button Content="{DynamicResource Command.Save}" Style="{StaticResource ActionButtonStyle}" Command="{Binding SetSecurityWordCommand}" />
+                    <Button Content="{DynamicResource Command.Add}" Style="{StaticResource ActionButtonStyle}" Command="{Binding CreateCommand}" />
+                    <Button Content="{DynamicResource Command.Edit}" Style="{StaticResource ActionButtonStyle}" Command="{Binding UpdateCommand}" />
+                    <TextBlock Text="{DynamicResource Column.Permissions}" Style="{StaticResource HeadingTextStyle}" HorizontalAlignment="Left" />
+                    <!-- The selection shown here is the selection that is sent. The
+                         collection is the operator's current permission set when
+                         an operator is selected, and it is what the assignment
+                         command receives. -->
+                    <!-- The ticks the administrator sees are exactly the
+                         permissions that are sent: the command reads the
+                         state of these items. -->
+                    <!-- The authority of an administrator comes from the administrator
+                         flag, so the list is shown and not edited. The
+                         application refuses the assignment with a message
+                         that says so. -->
+                    <ItemsControl ItemsSource="{Binding PermissionChoices}" IsEnabled="{Binding CanAssignPermissions}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <CheckBox Style="{StaticResource LabCheckBoxStyle}"
+                                          Content="{Binding Name}"
+                                          IsChecked="{Binding IsSelected, Mode=TwoWay}" />
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    <Button Content="{DynamicResource Command.Apply}" Style="{StaticResource ActionButtonStyle}" Command="{Binding AssignPermissionsCommand}" />
+                    <!-- Removing every permission is a deliberate operation and
+                         never the result of an empty list: it has to be
+                         confirmed, and the application refuses an empty set
+                         that was not confirmed. -->
+                    <CheckBox Style="{StaticResource LabCheckBoxStyle}"
+                              Content="{DynamicResource Command.Confirm}"
+                              IsChecked="{Binding IsClearAllConfirmed}" />
+                    <Button Content="{DynamicResource Command.Clear}" Style="{StaticResource ActionButtonStyle}" Command="{Binding ClearAllPermissionsCommand}" />
+                    <TextBlock Text="{DynamicResource Field.CurrentPassword}" Style="{StaticResource BaseTextStyle}" />
+                    <!-- The current password is required when an operator
+                         changes their own password. It is not used, and is not
+                         asked for, when an administrator resets somebody
+                         else's password. -->
+                    <TextBox Style="{StaticResource LabTextBoxStyle}"
+                             IsEnabled="{Binding IsChangingOwnPassword}"
+                             Text="{Binding CurrentPassword, UpdateSourceTrigger=PropertyChanged}" />
+                    <TextBlock Text="{DynamicResource Field.NewPassword}" Style="{StaticResource BaseTextStyle}" />
+                    <TextBox Style="{StaticResource LabTextBoxStyle}" Text="{Binding NewPassword, UpdateSourceTrigger=PropertyChanged}" />
+                    <Button Content="{DynamicResource Command.Save}" Style="{StaticResource ActionButtonStyle}" Command="{Binding ChangePasswordCommand}" />
+                </StackPanel>
+            </Grid>
+        </ScrollViewer>
+    </DockPanel>
+</UserControl>

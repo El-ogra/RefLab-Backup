@@ -1,0 +1,99 @@
+<UserControl x:Class="RefLab.Presentation.Views.Panels.DerivationPanelView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="clr-namespace:RefLab.Presentation.ViewModels.Panels"
+             d:DataContext="{d:DesignInstance Type=vm:DerivationPanelViewModel}"
+             mc:Ignorable="d"
+             Background="{StaticResource PanelBrush}">
+
+    <!--
+        The derivation panel.
+
+        The panel asks the Application layer for the derived clinical values and
+        displays what it returns; it never derives a value itself.
+
+        The panel is also where a derived value is filed: the ratio is written
+        into the result that is under entry, so that it is classified, printed
+        and audited like a result the operator entered by hand.
+    -->
+    <DockPanel Margin="6">
+        <TextBlock DockPanel.Dock="Top" Text="{DynamicResource Panel.Derivation}" Style="{StaticResource HeadingTextStyle}" HorizontalAlignment="Left" />
+
+        <StackPanel DockPanel.Dock="Top">
+            <TextBlock Text="{DynamicResource Field.Hemoglobin}" Style="{StaticResource BaseTextStyle}" />
+            <TextBox Style="{StaticResource LabTextBoxStyle}"
+                     Text="{Binding Hemoglobin, UpdateSourceTrigger=PropertyChanged}" />
+
+            <TextBlock Text="{DynamicResource Field.AgeYears}" Style="{StaticResource BaseTextStyle}" />
+            <TextBox Style="{StaticResource LabTextBoxStyle}"
+                     Text="{Binding AgeYears, UpdateSourceTrigger=PropertyChanged}" />
+
+            <StackPanel Orientation="Horizontal">
+                <Button Content="{DynamicResource Command.DeriveHaematocrit}" Style="{StaticResource ActionButtonStyle}" Command="{Binding DeriveHematocritCommand}" />
+                <Button Content="{DynamicResource Command.DeriveHaemoglobinPercentage}" Style="{StaticResource ActionButtonStyle}" Command="{Binding DeriveHemoglobinPercentageCommand}" />
+            </StackPanel>
+
+            <TextBlock Text="{DynamicResource Field.PatientProthrombinTime}" Style="{StaticResource BaseTextStyle}" />
+            <TextBox Style="{StaticResource LabTextBoxStyle}"
+                     Text="{Binding PatientProthrombinTime, UpdateSourceTrigger=PropertyChanged}" />
+
+            <TextBlock Text="{DynamicResource Field.ControlProthrombinTime}" Style="{StaticResource BaseTextStyle}" />
+            <TextBox Style="{StaticResource LabTextBoxStyle}"
+                     Text="{Binding ControlProthrombinTime, UpdateSourceTrigger=PropertyChanged}" />
+
+            <TextBlock Text="{DynamicResource Field.NormalProthrombinTime}" Style="{StaticResource BaseTextStyle}" />
+            <TextBox Style="{StaticResource LabTextBoxStyle}"
+                     Text="{Binding NormalProthrombinTime, UpdateSourceTrigger=PropertyChanged}" />
+
+            <TextBlock Text="{DynamicResource Field.ControlIndex}" Style="{StaticResource BaseTextStyle}" />
+            <TextBox Style="{StaticResource LabTextBoxStyle}"
+                     Text="{Binding ControlIndex, UpdateSourceTrigger=PropertyChanged}" />
+
+            <Button Content="{DynamicResource Command.DeriveSensitivityIndex}" Style="{StaticResource ActionButtonStyle}" Command="{Binding DeriveInternationalSensitivityIndexCommand}" />
+
+            <TextBlock Text="{DynamicResource Field.ControlTime}" Style="{StaticResource BaseTextStyle}" />
+            <TextBox Style="{StaticResource LabTextBoxStyle}"
+                     Text="{Binding ControlTime, UpdateSourceTrigger=PropertyChanged}" />
+
+            <Button Content="{DynamicResource Command.DeriveProthrombinControl}" Style="{StaticResource ActionButtonStyle}" Command="{Binding InterpolateProthrombinControlCommand}" />
+
+            <!--
+                The international normalised ratio.
+
+                The ratio is asked for where the coagulation values are
+                entered, and it is shown in the list of the derived values
+                under its own name. When the laboratory has not approved a
+                coagulation configuration that applies, the reason is shown
+                here instead.
+            -->
+            <TextBlock Text="{Binding RatioProblem}" Style="{StaticResource MutedTextStyle}" />
+
+            <!--
+                The write-back.
+
+                The derived value is filed as the result of the row that is
+                under entry. The two codes are the tests the value is derived
+                from; the row under entry is the one the value is written into.
+            -->
+            <TextBlock Text="{DynamicResource Field.NumeratorTestCode}" Style="{StaticResource BaseTextStyle}" />
+            <TextBox Style="{StaticResource LabTextBoxStyle}"
+                     Text="{Binding NumeratorTestCode, UpdateSourceTrigger=PropertyChanged}" />
+
+            <TextBlock Text="{DynamicResource Field.DenominatorTestCode}" Style="{StaticResource BaseTextStyle}" />
+            <TextBox Style="{StaticResource LabTextBoxStyle}"
+                     Text="{Binding DenominatorTestCode, UpdateSourceTrigger=PropertyChanged}" />
+
+            <Button Content="{DynamicResource Command.Save}" Style="{StaticResource ActionButtonStyle}" Command="{Binding WriteDerivedValueCommand}" />
+        </StackPanel>
+
+        <DataGrid ItemsSource="{Binding Results}" Style="{StaticResource LabDataGridStyle}" AutoGenerateColumns="False">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="{DynamicResource Column.Name}" Binding="{Binding Name}" Width="*" />
+                <DataGridTextColumn Header="{DynamicResource Column.Result}" Binding="{Binding Value}" Width="100" />
+                <DataGridTextColumn Header="{DynamicResource Column.Unit}" Binding="{Binding Unit}" Width="90" />
+            </DataGrid.Columns>
+        </DataGrid>
+    </DockPanel>
+</UserControl>

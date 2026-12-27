@@ -1,0 +1,723 @@
+<UserControl x:Class="RefLab.Presentation.Views.CatalogueAdministrationView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="clr-namespace:RefLab.Presentation.ViewModels"
+             d:DataContext="{d:DesignInstance Type=vm:CatalogueAdministrationViewModel}"
+             mc:Ignorable="d"
+             Background="{StaticResource SurfaceBrush}">
+
+    <DockPanel>
+        <Border DockPanel.Dock="Top" Style="{StaticResource ChromePanelStyle}">
+            <TextBlock Text="{DynamicResource Screen.CatalogueAdministration}"
+                       Foreground="White"
+                       FontSize="16"
+                       FontWeight="SemiBold"
+                       VerticalAlignment="Center" />
+        </Border>
+
+        <!--
+            The result of the last operation.
+
+            The catalogue panels report what they did and what they refused.
+            The refusal matters as much as the success: a panel that quietly
+            swallows a validation message leaves the operator believing that
+            the catalogue was changed when it was not.
+        -->
+        <Border DockPanel.Dock="Top" Style="{StaticResource PanelStyle}" Padding="8,4">
+            <StackPanel>
+                <TextBlock Text="{Binding ErrorMessage}"
+                           Visibility="{Binding ErrorMessage, Converter={StaticResource NotNullToVisibility}}"
+                           Foreground="{StaticResource DangerBrush}"
+                           TextWrapping="Wrap" />
+                <TextBlock Text="{Binding StatusMessage}"
+                           Visibility="{Binding StatusMessage, Converter={StaticResource NotNullToVisibility}}"
+                           Foreground="{StaticResource AccentBrush}"
+                           TextWrapping="Wrap" />
+            </StackPanel>
+        </Border>
+
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <TabControl Margin="8">
+                <TabItem Header="{DynamicResource Panel.TestDefinitions}" Style="{StaticResource LabTabItemStyle}">
+                    <DockPanel>
+                        <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal">
+                            <Button Content="{DynamicResource Command.Add}" Style="{StaticResource ActionButtonStyle}" Command="{Binding CreateTestCommand}" />
+                            <Button Content="{DynamicResource Command.Edit}" Style="{StaticResource ActionButtonStyle}" Command="{Binding UpdateTestCommand}" />
+                            <Button Content="{DynamicResource Command.Refresh}" Style="{StaticResource ActionButtonStyle}" Command="{Binding LoadCommand}" />
+                        </StackPanel>
+                        <DataGrid Style="{StaticResource LabDataGridStyle}" ItemsSource="{Binding TestDefinitions}" SelectedItem="{Binding SelectedTest, Mode=TwoWay}">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="{DynamicResource Column.Code}" Binding="{Binding Code}" Width="70" />
+                                <DataGridTextColumn Header="{DynamicResource Column.TestName}" Binding="{Binding Name}" Width="*" />
+                                <DataGridTextColumn Header="{DynamicResource Column.SimpleName}" Binding="{Binding SimpleName}" Width="130" />
+                                <DataGridTextColumn Header="{DynamicResource Column.SubGroupCode}" Binding="{Binding SubGroupCode}" Width="80" />
+                                <DataGridTextColumn Header="{DynamicResource Column.PatientPrice}" Binding="{Binding PatientPrice}" Width="90" />
+                                <DataGridTextColumn Header="{DynamicResource Field.Unit}" Binding="{Binding Unit}" Width="100" />
+                            </DataGrid.Columns>
+                        </DataGrid>
+
+                        <!--
+                            The measurement unit of the test.
+
+                            The unit is chosen here, in the test's own
+                            configuration, from the units of the laboratory's
+                            catalogue. It is the unit the report prints, and
+                            it is never overridden by the unit an operator
+                            types when a result is entered.
+                        -->
+                        <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal">
+                            <TextBlock Text="{DynamicResource Field.Unit}" Style="{StaticResource BaseTextStyle}" />
+                            <ComboBox Style="{StaticResource LabComboBoxStyle}"
+                                      Width="160"
+                                      ItemsSource="{Binding Units}"
+                                      DisplayMemberPath="Name"
+                                      SelectedValuePath="Name"
+                                      SelectedValue="{Binding NewTestUnit, Mode=TwoWay}" />
+                        </StackPanel>
+                    </DockPanel>
+                </TabItem>
+
+                <TabItem Header="{DynamicResource Panel.ReferenceRanges}" Style="{StaticResource LabTabItemStyle}">
+                    <DockPanel>
+                        <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal">
+                            <Button Content="{DynamicResource Command.Add}" Style="{StaticResource ActionButtonStyle}" Command="{Binding CreateReferenceRangeCommand}" />
+                            <Button Content="{DynamicResource Command.Edit}" Style="{StaticResource ActionButtonStyle}" Command="{Binding UpdateReferenceRangeCommand}" />
+                            <Button Content="{DynamicResource Command.Refresh}" Style="{StaticResource ActionButtonStyle}" Command="{Binding LoadReferenceRangesCommand}" />
+                        </StackPanel>
+                        <DataGrid Style="{StaticResource LabDataGridStyle}" ItemsSource="{Binding ReferenceRanges}" SelectedItem="{Binding SelectedReferenceRange, Mode=TwoWay}">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="{DynamicResource Column.TestCode}" Binding="{Binding TestCode}" Width="80" />
+                                <DataGridTextColumn Header="{DynamicResource Column.SexScope}" Binding="{Binding SexScope}" Width="90" />
+                                <DataGridTextColumn Header="{DynamicResource Field.AgeFrom}" Binding="{Binding AgeFrom}" Width="70" />
+                                <DataGridTextColumn Header="{DynamicResource Field.AgeTo}" Binding="{Binding AgeTo}" Width="70" />
+                                <DataGridTextColumn Header="{DynamicResource Column.AgeUnit}" Binding="{Binding AgeUnit}" Width="90" />
+                                <DataGridTextColumn Header="{DynamicResource Column.Range}" Binding="{Binding RangeText}" Width="*" />
+                            </DataGrid.Columns>
+                        </DataGrid>
+
+                        <!--
+                            The window of the range.
+
+                            The window is expressed in one unit, and the unit
+                            is part of the window: a window without a unit
+                            matches no patient, because the age of a patient
+                            is compared with a band in the unit of the band.
+                            The first entry of the list carries no unit at
+                            all, for the band whose window the laboratory has
+                            not established yet.
+                        -->
+                        <ScrollViewer VerticalScrollBarVisibility="Auto" DockPanel.Dock="Bottom">
+                            <StackPanel>
+                                <TextBlock Text="{DynamicResource Field.TestCode}" Style="{StaticResource BaseTextStyle}" />
+                                <TextBox Style="{StaticResource LabTextBoxStyle}"
+                                         Text="{Binding NewRangeTestCode, UpdateSourceTrigger=PropertyChanged}" />
+                                <TextBlock Text="{DynamicResource Column.SexScope}" Style="{StaticResource BaseTextStyle}" />
+                                <ComboBox Style="{StaticResource LabComboBoxStyle}"
+                                          ItemsSource="{Binding SexScopes}"
+                                          SelectedItem="{Binding NewRangeSexScope}" />
+                                <TextBlock Text="{DynamicResource Field.AgeFrom}" Style="{StaticResource BaseTextStyle}" />
+                                <TextBox Style="{StaticResource LabTextBoxStyle}"
+                                         Text="{Binding NewRangeAgeFrom, UpdateSourceTrigger=PropertyChanged}" />
+                                <TextBlock Text="{DynamicResource Field.AgeTo}" Style="{StaticResource BaseTextStyle}" />
+                                <TextBox Style="{StaticResource LabTextBoxStyle}"
+                                         Text="{Binding NewRangeAgeTo, UpdateSourceTrigger=PropertyChanged}" />
+                                <TextBlock Text="{DynamicResource Column.AgeUnit}" Style="{StaticResource BaseTextStyle}" />
+                                <ComboBox Style="{StaticResource LabComboBoxStyle}"
+                                          ItemsSource="{Binding AgeUnits}"
+                                          SelectedItem="{Binding NewRangeAgeUnit}" />
+                                <TextBlock Text="{DynamicResource Field.LowLimit}" Style="{StaticResource BaseTextStyle}" />
+                                <TextBox Style="{StaticResource LabTextBoxStyle}"
+                                         Text="{Binding NewRangeLowLimit, UpdateSourceTrigger=PropertyChanged}" />
+                                <TextBlock Text="{DynamicResource Field.HighLimit}" Style="{StaticResource BaseTextStyle}" />
+                                <TextBox Style="{StaticResource LabTextBoxStyle}"
+                                         Text="{Binding NewRangeHighLimit, UpdateSourceTrigger=PropertyChanged}" />
+                            </StackPanel>
+                        </ScrollViewer>
+                    </DockPanel>
+                </TabItem>
+
+                <TabItem Header="{DynamicResource Panel.ClinicalConstants}" Style="{StaticResource LabTabItemStyle}">
+                    <DockPanel>
+                        <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal">
+                            <Button Content="{DynamicResource Command.Save}" Style="{StaticResource ActionButtonStyle}" Command="{Binding SaveClinicalConstantCommand}" />
+                            <Button Content="{DynamicResource Command.Refresh}" Style="{StaticResource ActionButtonStyle}" Command="{Binding LoadClinicalConstantsCommand}" />
+                        </StackPanel>
+                        <DataGrid Style="{StaticResource LabDataGridStyle}" ItemsSource="{Binding ClinicalConstants}">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="{DynamicResource Field.ConstantGroup}" Binding="{Binding GroupName}" Width="140" />
+                                <DataGridTextColumn Header="{DynamicResource Field.ConstantValue}" Binding="{Binding Display}" Width="*" />
+                            </DataGrid.Columns>
+                        </DataGrid>
+
+                        <!--
+                            The factor of a clinical derivation.
+
+                            The factors are held as data, so that the
+                            laboratory can correct one without a software
+                            change. The haemoglobin-to-haematocrit factor is
+                            held in slot 1 of the blood-count group, and the
+                            derived haematocrit is withheld until the
+                            laboratory has configured it.
+                        -->
+                        <ScrollViewer VerticalScrollBarVisibility="Auto" DockPanel.Dock="Bottom">
+                            <StackPanel>
+                                <TextBlock Text="{DynamicResource Field.ConstantGroup}" Style="{StaticResource BaseTextStyle}" />
+                                <TextBox Style="{StaticResource LabTextBoxStyle}"
+                                         Text="{Binding ConstantGroupName, UpdateSourceTrigger=PropertyChanged}" />
+                                <TextBlock Text="{DynamicResource Field.ConstantSlot}" Style="{StaticResource BaseTextStyle}" />
+                                <TextBox Style="{StaticResource LabTextBoxStyle}"
+                                         Text="{Binding ConstantSlot, UpdateSourceTrigger=PropertyChanged}" />
+                                <TextBlock Text="{DynamicResource Field.ConstantValue}" Style="{StaticResource BaseTextStyle}" />
+                                <TextBox Style="{StaticResource LabTextBoxStyle}"
+                                         Text="{Binding ConstantValue, UpdateSourceTrigger=PropertyChanged}" />
+                            </StackPanel>
+                        </ScrollViewer>
+                    </DockPanel>
+                </TabItem>
+
+                <TabItem Header="{DynamicResource Panel.UnitsAndConversions}" Style="{StaticResource LabTabItemStyle}">
+                    <DockPanel>
+                        <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal">
+                            <Button Content="{DynamicResource Command.Save}" Style="{StaticResource ActionButtonStyle}" Command="{Binding SaveUnitsAndConversionsCommand}" />
+                        </StackPanel>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <DataGrid Grid.Column="0" Style="{StaticResource LabDataGridStyle}" ItemsSource="{Binding Units}" Margin="0,0,4,0">
+                                <DataGrid.Columns>
+                                    <DataGridTextColumn Header="{DynamicResource Column.Name}" Binding="{Binding Name}" Width="*" />
+                                </DataGrid.Columns>
+                            </DataGrid>
+                            <DataGrid Grid.Column="1" Style="{StaticResource LabDataGridStyle}" ItemsSource="{Binding Conversions}">
+                                <DataGrid.Columns>
+                                    <DataGridTextColumn Header="{DynamicResource Column.TestName}" Binding="{Binding TestSimpleName}" Width="*" />
+                                    <DataGridTextColumn Header="{DynamicResource Column.FromUnit}" Binding="{Binding FromUnit}" Width="90" />
+                                    <DataGridTextColumn Header="{DynamicResource Column.ToUnit}" Binding="{Binding ToUnit}" Width="90" />
+                                    <DataGridTextColumn Header="{DynamicResource Column.Factor}" Binding="{Binding Factor}" Width="80" />
+                                </DataGrid.Columns>
+                            </DataGrid>
+                        </Grid>
+                    </DockPanel>
+                </TabItem>
+
+                <TabItem Header="{DynamicResource Panel.Abbreviations}" Style="{StaticResource LabTabItemStyle}">
+                    <DockPanel>
+                        <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal">
+                            <Button Content="{DynamicResource Command.Add}" Style="{StaticResource ActionButtonStyle}" Command="{Binding CreateAbbreviationCommand}" />
+                        </StackPanel>
+                        <DataGrid Style="{StaticResource LabDataGridStyle}" ItemsSource="{Binding Abbreviations}">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="{DynamicResource Column.Abbreviation}" Binding="{Binding Text}" Width="*" />
+                                <DataGridTextColumn Header="{DynamicResource Column.Meaning}" Binding="{Binding Meaning}" Width="*" />
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </DockPanel>
+                </TabItem>
+
+                <TabItem Header="{DynamicResource Panel.SubGroups}" Style="{StaticResource LabTabItemStyle}">
+                    <DockPanel>
+                        <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal">
+                            <Button Content="{DynamicResource Command.Add}" Style="{StaticResource ActionButtonStyle}" Command="{Binding CreateSubGroupCommand}" />
+                            <Button Content="{DynamicResource Command.Refresh}" Style="{StaticResource ActionButtonStyle}" Command="{Binding LoadCommand}" />
+                        </StackPanel>
+                        <DataGrid Style="{StaticResource LabDataGridStyle}" ItemsSource="{Binding SubGroups}">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="{DynamicResource Column.Code}" Binding="{Binding Code}" Width="80" />
+                                <DataGridTextColumn Header="{DynamicResource Column.Name}" Binding="{Binding Name}" Width="*" />
+                                <DataGridTextColumn Header="{DynamicResource Column.ArabicName}" Binding="{Binding ArabicName}" Width="*" />
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </DockPanel>
+                </TabItem>
+
+                <!--
+                    The custom test-group editor.
+
+                    The reference system composes a new test group from the
+                    membership of an existing one: the operator picks the source
+                    group, copies its tests, removes the ones that do not
+                    belong, names the new group and saves it.
+                -->
+                <TabItem Header="{DynamicResource Panel.CustomTestGroups}" Style="{StaticResource LabTabItemStyle}">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="8" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+
+                        <!-- The groups that exist, and the one being copied from -->
+                        <DockPanel Grid.Column="0">
+                            <TextBlock DockPanel.Dock="Top"
+                                       Text="{DynamicResource Panel.CustomGroups}"
+                                       Style="{StaticResource SubHeadingTextStyle}" />
+                            <DataGrid Style="{StaticResource LabDataGridStyle}"
+                                      ItemsSource="{Binding SubGroups}"
+                                      SelectedItem="{Binding SelectedSourceGroup, Mode=TwoWay}">
+                                <DataGrid.Columns>
+                                    <DataGridTextColumn Header="{DynamicResource Column.Code}" Binding="{Binding Code}" Width="80" />
+                                    <DataGridTextColumn Header="{DynamicResource Column.Name}" Binding="{Binding Name}" Width="*" />
+                                </DataGrid.Columns>
+                            </DataGrid>
+                        </DockPanel>
+
+                        <!-- The group being composed -->
+                        <DockPanel Grid.Column="2">
+                            <TextBlock DockPanel.Dock="Top"
+                                       Text="{DynamicResource Panel.SelectedTest}"
+                                       Style="{StaticResource SubHeadingTextStyle}" />
+
+                            <Grid DockPanel.Dock="Top" Margin="0,0,0,6">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Grid.Column="0"
+                                           Text="{DynamicResource Panel.CustomTestGroupName}"
+                                           Style="{StaticResource FieldLabelStyle}" />
+                                <TextBox Grid.Column="1"
+                                         Style="{StaticResource LabFieldTextBoxStyle}"
+                                         Text="{Binding NewTestGroupName, UpdateSourceTrigger=PropertyChanged}" />
+                            </Grid>
+
+                            <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal">
+                                <Button Content="{DynamicResource Command.AddAllTestsInGroup}"
+                                        Style="{StaticResource ActionButtonStyle}"
+                                        Command="{Binding AddAllTestsInGroupCommand}" />
+                                <Button Content="{DynamicResource Command.Delete}"
+                                        Style="{StaticResource SecondaryActionButtonStyle}"
+                                        Command="{Binding RemoveGroupTestCommand}" />
+                                <Button Content="{DynamicResource Command.All}"
+                                        Style="{StaticResource SecondaryActionButtonStyle}"
+                                        Command="{Binding AddEveryTestToGroupCommand}" />
+                                <Button Content="{DynamicResource Command.Save}"
+                                        Style="{StaticResource PrimaryActionButtonStyle}"
+                                        Command="{Binding CreateTestGroupCommand}" />
+                            </StackPanel>
+
+                            <DataGrid Style="{StaticResource LabDataGridStyle}"
+                                      ItemsSource="{Binding TestGroupTests}"
+                                      SelectedItem="{Binding SelectedGroupTest, Mode=TwoWay}">
+                                <DataGrid.Columns>
+                                    <DataGridTextColumn Header="{DynamicResource Column.TestCode}" Binding="{Binding Code}" Width="80" />
+                                    <DataGridTextColumn Header="{DynamicResource Column.TestName}" Binding="{Binding Name}" Width="*" />
+                                </DataGrid.Columns>
+                            </DataGrid>
+                        </DockPanel>
+                    </Grid>
+                </TabItem>
+
+                <!--
+                    The outcome vocabulary of a qualitative test.
+
+                    The wording of a qualitative answer and the meaning the
+                    laboratory assigns to it belong to the laboratory. The
+                    classification of a textual result reads the meaning back
+                    among the outcomes of the test that was asked about, so the
+                    vocabulary maintained here is what the rule consumes.
+                -->
+                <TabItem Header="{DynamicResource Panel.TestOutcomes}" Style="{StaticResource LabTabItemStyle}">
+                    <Grid Margin="4">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="260" />
+                            <ColumnDefinition Width="8" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+
+                        <!-- the outcome being composed or amended -->
+                        <DockPanel Grid.Column="0">
+                            <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal">
+                                <Button Content="{DynamicResource Command.Add}"
+                                        Style="{StaticResource ActionButtonStyle}"
+                                        Command="{Binding AddOutcomeCommand}" />
+                                <Button Content="{DynamicResource Command.Edit}"
+                                        Style="{StaticResource ActionButtonStyle}"
+                                        Command="{Binding AmendOutcomeCommand}" />
+                                <Button Content="{DynamicResource Command.Apply}"
+                                        Style="{StaticResource SecondaryActionButtonStyle}"
+                                        Command="{Binding ApproveOutcomeCommand}" />
+                                <Button Content="{DynamicResource Command.Refresh}"
+                                        Style="{StaticResource SecondaryActionButtonStyle}"
+                                        Command="{Binding RefreshOutcomesCommand}" />
+                            </StackPanel>
+
+                            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                                <StackPanel>
+                                    <TextBlock Text="{DynamicResource Field.TestCode}" Style="{StaticResource BaseTextStyle}" />
+                                    <TextBox Style="{StaticResource LabTextBoxStyle}"
+                                             Text="{Binding OutcomeTestCode, UpdateSourceTrigger=PropertyChanged}" />
+                                    <TextBlock Text="{DynamicResource Field.Text}" Style="{StaticResource BaseTextStyle}" />
+                                    <TextBox Style="{StaticResource LabTextBoxStyle}"
+                                             Text="{Binding OutcomeText, UpdateSourceTrigger=PropertyChanged}" />
+                                    <TextBlock Text="{DynamicResource Field.Classification}" Style="{StaticResource BaseTextStyle}" />
+                                    <ComboBox Style="{StaticResource LabComboBoxStyle}"
+                                              ItemsSource="{Binding OutcomeClassifications}"
+                                              SelectedItem="{Binding OutcomeClassification}" />
+                                    <TextBlock Text="{DynamicResource Field.DisplayOrder}" Style="{StaticResource BaseTextStyle}" />
+                                    <TextBox Style="{StaticResource LabTextBoxStyle}"
+                                             Text="{Binding OutcomeDisplayOrder, UpdateSourceTrigger=PropertyChanged}" />
+                                    <TextBlock Text="{DynamicResource Field.OperatorName}" Style="{StaticResource BaseTextStyle}" />
+                                    <TextBox Style="{StaticResource LabTextBoxStyle}"
+                                             Text="{Binding OutcomeApprovedBy, UpdateSourceTrigger=PropertyChanged}" />
+                                </StackPanel>
+                            </ScrollViewer>
+                        </DockPanel>
+
+                        <!-- the vocabulary of the test -->
+                        <DockPanel Grid.Column="2">
+                            <TextBlock DockPanel.Dock="Top"
+                                       Text="{DynamicResource Panel.TestOutcomes}"
+                                       Style="{StaticResource SubHeadingTextStyle}" />
+                            <DataGrid Style="{StaticResource LabDataGridStyle}"
+                                      ItemsSource="{Binding TestOutcomes}"
+                                      SelectedItem="{Binding SelectedOutcome, Mode=TwoWay}">
+                                <DataGrid.Columns>
+                                    <DataGridTextColumn Header="{DynamicResource Field.Text}" Binding="{Binding OutcomeText}" Width="*" />
+                                    <DataGridTextColumn Header="{DynamicResource Field.Classification}" Binding="{Binding Classification}" Width="120" />
+                                    <DataGridTextColumn Header="{DynamicResource Field.DisplayOrder}" Binding="{Binding DisplayOrder}" Width="90" />
+                                    <DataGridTextColumn Header="{DynamicResource Column.Status}" Binding="{Binding ReviewState}" Width="110" />
+                                </DataGrid.Columns>
+                            </DataGrid>
+                        </DockPanel>
+                    </Grid>
+                </TabItem>
+
+                <!--
+                    The coagulation configuration of the laboratory.
+
+                    The configuration binds the instrument, the reagent and the
+                    lot to the calibration that was approved for them, so that a
+                    prothrombin time can be read against the calibration that
+                    produced it.
+                -->
+                <TabItem Header="{DynamicResource Command.DeriveProthrombinControl}" Style="{StaticResource LabTabItemStyle}">
+                    <Grid Margin="4">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="260" />
+                            <ColumnDefinition Width="8" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+
+                        <!-- the configuration being composed -->
+                        <DockPanel Grid.Column="0">
+                            <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal">
+                                <Button Content="{DynamicResource Command.Add}"
+                                        Style="{StaticResource ActionButtonStyle}"
+                                        Command="{Binding AddCoagulationProfileCommand}" />
+                                <Button Content="{DynamicResource Command.Apply}"
+                                        Style="{StaticResource SecondaryActionButtonStyle}"
+                                        Command="{Binding ApproveCoagulationProfileCommand}" />
+                                <Button Content="{DynamicResource Command.Refresh}"
+                                        Style="{StaticResource SecondaryActionButtonStyle}"
+                                        Command="{Binding RefreshCoagulationProfilesCommand}" />
+                            </StackPanel>
+
+                            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                                <StackPanel>
+                                    <TextBlock Text="{DynamicResource Column.Name}" Style="{StaticResource BaseTextStyle}" />
+                                    <TextBox Style="{StaticResource LabTextBoxStyle}"
+                                             Text="{Binding CoagulationName, UpdateSourceTrigger=PropertyChanged}" />
+                                    <TextBlock Text="{DynamicResource Field.InstrumentManufacturer}" Style="{StaticResource BaseTextStyle}" />
+                                    <TextBox Style="{StaticResource LabTextBoxStyle}"
+                                             Text="{Binding CoagulationInstrumentManufacturer, UpdateSourceTrigger=PropertyChanged}" />
+                                    <TextBlock Text="{DynamicResource Field.InstrumentModel}" Style="{StaticResource BaseTextStyle}" />
+                                    <TextBox Style="{StaticResource LabTextBoxStyle}"
+                                             Text="{Binding CoagulationInstrumentModel, UpdateSourceTrigger=PropertyChanged}" />
+                                    <TextBlock Text="{DynamicResource Field.ReagentManufacturer}" Style="{StaticResource BaseTextStyle}" />
+                                    <TextBox Style="{StaticResource LabTextBoxStyle}"
+                                             Text="{Binding CoagulationReagentManufacturer, UpdateSourceTrigger=PropertyChanged}" />
+                                    <TextBlock Text="{DynamicResource Field.ReagentProduct}" Style="{StaticResource BaseTextStyle}" />
+                                    <TextBox Style="{StaticResource LabTextBoxStyle}"
+                                             Text="{Binding CoagulationReagentProduct, UpdateSourceTrigger=PropertyChanged}" />
+                                    <TextBlock Text="{DynamicResource Field.Identifier}" Style="{StaticResource BaseTextStyle}" />
+                                    <TextBox Style="{StaticResource LabTextBoxStyle}"
+                                             Text="{Binding CoagulationReagentLotNumber, UpdateSourceTrigger=PropertyChanged}" />
+                                    <TextBlock Text="{DynamicResource Command.DeriveSensitivityIndex}" Style="{StaticResource BaseTextStyle}" />
+                                    <TextBox Style="{StaticResource LabTextBoxStyle}"
+                                             Text="{Binding CoagulationSensitivityIndex, UpdateSourceTrigger=PropertyChanged}" />
+                                    <TextBlock Text="{DynamicResource Field.NormalProthrombinTime}" Style="{StaticResource BaseTextStyle}" />
+                                    <TextBox Style="{StaticResource LabTextBoxStyle}"
+                                             Text="{Binding CoagulationMeanNormalProthrombinTime, UpdateSourceTrigger=PropertyChanged}" />
+                                    <TextBlock Text="{DynamicResource Field.ResultUnit}" Style="{StaticResource BaseTextStyle}" />
+                                    <TextBox Style="{StaticResource LabTextBoxStyle}"
+                                             Text="{Binding CoagulationMeanNormalProthrombinTimeUnit, UpdateSourceTrigger=PropertyChanged}" />
+                                    <TextBlock Text="{DynamicResource Field.Method}" Style="{StaticResource BaseTextStyle}" />
+                                    <TextBox Style="{StaticResource LabTextBoxStyle}"
+                                             Text="{Binding CoagulationMeasurementMethod, UpdateSourceTrigger=PropertyChanged}" />
+                                    <TextBlock Text="{DynamicResource Column.Notes}" Style="{StaticResource BaseTextStyle}" />
+                                    <TextBox Style="{StaticResource LabTextBoxStyle}"
+                                             Text="{Binding CoagulationSourceDocument, UpdateSourceTrigger=PropertyChanged}" />
+                                    <TextBlock Text="{DynamicResource Field.OperatorName}" Style="{StaticResource BaseTextStyle}" />
+                                    <TextBox Style="{StaticResource LabTextBoxStyle}"
+                                             Text="{Binding CoagulationApprovedBy, UpdateSourceTrigger=PropertyChanged}" />
+                                </StackPanel>
+                            </ScrollViewer>
+                        </DockPanel>
+
+                        <!-- the configurations of the laboratory -->
+                        <DockPanel Grid.Column="2">
+                            <TextBlock DockPanel.Dock="Top"
+                                       Text="{DynamicResource Command.DeriveProthrombinControl}"
+                                       Style="{StaticResource SubHeadingTextStyle}" />
+                            <DataGrid Style="{StaticResource LabDataGridStyle}"
+                                      ItemsSource="{Binding CoagulationProfiles}"
+                                      SelectedItem="{Binding SelectedCoagulationProfile, Mode=TwoWay}">
+                                <DataGrid.Columns>
+                                    <DataGridTextColumn Header="{DynamicResource Column.Name}" Binding="{Binding Name}" Width="*" />
+                                    <DataGridTextColumn Header="{DynamicResource Field.Identifier}" Binding="{Binding ReagentLotNumber}" Width="120" />
+                                    <DataGridTextColumn Header="{DynamicResource Command.DeriveSensitivityIndex}" Binding="{Binding InternationalSensitivityIndex}" Width="110" />
+                                    <DataGridTextColumn Header="{DynamicResource Field.NormalProthrombinTime}" Binding="{Binding MeanNormalProthrombinTime}" Width="110" />
+                                    <DataGridTextColumn Header="{DynamicResource Column.Status}" Binding="{Binding ReviewState}" Width="110" />
+                                </DataGrid.Columns>
+                            </DataGrid>
+                        </DockPanel>
+                    </Grid>
+                </TabItem>
+
+                <!--
+                    The way the laboratory obtains a haematocrit.
+
+                    The multiplier of the haemoglobin derivation belongs to the
+                    laboratory that approved it, and the configuration that
+                    carries it cannot be created without one.
+                -->
+                <TabItem Header="{DynamicResource Command.DeriveHaematocrit}" Style="{StaticResource LabTabItemStyle}">
+                    <Grid Margin="4">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="260" />
+                            <ColumnDefinition Width="8" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+
+                        <!-- the configuration being composed -->
+                        <DockPanel Grid.Column="0">
+                            <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal">
+                                <Button Content="{DynamicResource Command.Add}"
+                                        Style="{StaticResource ActionButtonStyle}"
+                                        Command="{Binding AddHaematocritProfileCommand}" />
+                                <Button Content="{DynamicResource Command.Apply}"
+                                        Style="{StaticResource SecondaryActionButtonStyle}"
+                                        Command="{Binding ApproveHaematocritProfileCommand}" />
+                                <Button Content="{DynamicResource Command.Refresh}"
+                                        Style="{StaticResource SecondaryActionButtonStyle}"
+                                        Command="{Binding RefreshHaematocritProfilesCommand}" />
+                            </StackPanel>
+
+                            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                                <StackPanel>
+                                    <TextBlock Text="{DynamicResource Column.Name}" Style="{StaticResource BaseTextStyle}" />
+                                    <TextBox Style="{StaticResource LabTextBoxStyle}"
+                                             Text="{Binding HaematocritName, UpdateSourceTrigger=PropertyChanged}" />
+                                    <TextBlock Text="{DynamicResource Field.Method}" Style="{StaticResource BaseTextStyle}" />
+                                    <ComboBox Style="{StaticResource LabComboBoxStyle}"
+                                              ItemsSource="{Binding HaematocritMethods}"
+                                              SelectedItem="{Binding HaematocritMethod}" />
+                                    <TextBlock Text="{DynamicResource Column.Factor}" Style="{StaticResource BaseTextStyle}" />
+                                    <TextBox Style="{StaticResource LabTextBoxStyle}"
+                                             Text="{Binding HaematocritMultiplier, UpdateSourceTrigger=PropertyChanged}" />
+                                    <TextBlock Text="{DynamicResource Column.Unit}" Style="{StaticResource BaseTextStyle}" />
+                                    <TextBox Style="{StaticResource LabTextBoxStyle}"
+                                             Text="{Binding HaematocritMultiplierUnit, UpdateSourceTrigger=PropertyChanged}" />
+                                    <TextBlock Text="{DynamicResource Column.Notes}" Style="{StaticResource BaseTextStyle}" />
+                                    <TextBox Style="{StaticResource LabTextBoxStyle}"
+                                             Text="{Binding HaematocritSourceDocument, UpdateSourceTrigger=PropertyChanged}" />
+                                    <TextBlock Text="{DynamicResource Field.OperatorName}" Style="{StaticResource BaseTextStyle}" />
+                                    <TextBox Style="{StaticResource LabTextBoxStyle}"
+                                             Text="{Binding HaematocritApprovedBy, UpdateSourceTrigger=PropertyChanged}" />
+                                </StackPanel>
+                            </ScrollViewer>
+                        </DockPanel>
+
+                        <!-- the configurations of the laboratory -->
+                        <DockPanel Grid.Column="2">
+                            <TextBlock DockPanel.Dock="Top"
+                                       Text="{DynamicResource Command.DeriveHaematocrit}"
+                                       Style="{StaticResource SubHeadingTextStyle}" />
+                            <DataGrid Style="{StaticResource LabDataGridStyle}"
+                                      ItemsSource="{Binding HaematocritProfiles}"
+                                      SelectedItem="{Binding SelectedHaematocritProfile, Mode=TwoWay}">
+                                <DataGrid.Columns>
+                                    <DataGridTextColumn Header="{DynamicResource Column.Name}" Binding="{Binding Name}" Width="*" />
+                                    <DataGridTextColumn Header="{DynamicResource Field.Method}" Binding="{Binding Method}" Width="150" />
+                                    <DataGridTextColumn Header="{DynamicResource Column.Factor}" Binding="{Binding HaemoglobinMultiplier}" Width="140" />
+                                    <DataGridTextColumn Header="{DynamicResource Column.Status}" Binding="{Binding ReviewState}" Width="110" />
+                                </DataGrid.Columns>
+                            </DataGrid>
+                        </DockPanel>
+                    </Grid>
+                </TabItem>
+
+                <!--
+                    The clinical rules the laboratory system knows about.
+
+                    The catalogue is a read-only registry: it states which rules
+                    are defined and which of them the system applies, and it
+                    evaluates nothing.
+                -->
+                <TabItem Header="{DynamicResource Panel.ReviewVerification}" Style="{StaticResource LabTabItemStyle}">
+                    <DockPanel>
+                        <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal">
+                            <Button Content="{DynamicResource Command.Refresh}"
+                                    Style="{StaticResource ActionButtonStyle}"
+                                    Command="{Binding LoadClinicalRuleDefinitionsCommand}" />
+                        </StackPanel>
+                        <DataGrid Style="{StaticResource LabDataGridStyle}" ItemsSource="{Binding ClinicalRuleDefinitions}">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="{DynamicResource Field.Identifier}" Binding="{Binding Identifier}" Width="110" />
+                                <DataGridTextColumn Header="{DynamicResource Column.Name}" Binding="{Binding DisplayName}" Width="*" />
+                                <DataGridTextColumn Header="{DynamicResource Column.Status}" Binding="{Binding Status}" Width="110" />
+                                <DataGridTextColumn Header="{DynamicResource Column.Code}" Binding="{Binding LegacyRequirement}" Width="120" />
+                                <DataGridTextColumn Header="{DynamicResource Column.Notes}" Binding="{Binding Evidence}" Width="*" />
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </DockPanel>
+                </TabItem>
+
+                <!--
+                    The physiological conditions that qualify the reference
+                    ranges of a patient.
+
+                    The code of a condition is the key that reference ranges and
+                    patients refer to, so it is fixed at creation and cannot be
+                    amended afterwards.
+                -->
+                <!--
+                    The clinical content the laboratory maintains for itself:
+                    the reusable comment of an analyte, the correction factor
+                    that is applied to its result, the attribute of an
+                    antibiotic the culture report prints and the template the
+                    printed documents follow.
+                -->
+                <TabItem Header="{DynamicResource Panel.ClinicalContent}" Style="{StaticResource LabTabItemStyle}">
+                    <Grid Margin="4">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="260" />
+                            <ColumnDefinition Width="8" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+
+                        <DockPanel Grid.Column="0">
+                            <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal">
+                                <Button Content="{DynamicResource Command.Save}"
+                                        Style="{StaticResource ActionButtonStyle}"
+                                        Command="{Binding SaveCommentCommand}" />
+                                <Button Content="{DynamicResource Command.Delete}"
+                                        Style="{StaticResource SecondaryActionButtonStyle}"
+                                        Command="{Binding DeleteCommentCommand}" />
+                                <Button Content="{DynamicResource Command.Refresh}"
+                                        Style="{StaticResource SecondaryActionButtonStyle}"
+                                        Command="{Binding LoadClinicalContentCommand}" />
+                            </StackPanel>
+
+                            <StackPanel>
+                                <TextBlock Text="{DynamicResource Field.CommentText}" Style="{StaticResource BaseTextStyle}" />
+                                <TextBox Style="{StaticResource LabTextBoxStyle}"
+                                         Text="{Binding CommentText, UpdateSourceTrigger=PropertyChanged}" />
+                                <TextBlock Text="{DynamicResource Field.CorrectionFactor}" Style="{StaticResource BaseTextStyle}" />
+                                <TextBox Style="{StaticResource LabTextBoxStyle}"
+                                         Text="{Binding CorrectionFactorName, UpdateSourceTrigger=PropertyChanged}" />
+                                <TextBlock Text="{DynamicResource Field.CorrectionExpression}" Style="{StaticResource BaseTextStyle}" />
+                                <TextBox Style="{StaticResource LabTextBoxStyle}"
+                                         Text="{Binding CorrectionFactorExpression, UpdateSourceTrigger=PropertyChanged}" />
+                                <Button Content="{DynamicResource Command.Save}"
+                                        Style="{StaticResource ActionButtonStyle}"
+                                        Command="{Binding SaveCorrectionFactorCommand}" />
+                                <TextBlock Text="{DynamicResource Field.AntibioticDisplayMode}" Style="{StaticResource BaseTextStyle}" />
+                                <ComboBox Style="{StaticResource LabComboBoxStyle}"
+                                          ItemsSource="{x:Static vm:EnumSource.AntibioticDisplayModeValues}"
+                                          SelectedItem="{Binding AntibioticDisplayMode}" />
+                                <TextBlock Text="{DynamicResource Field.ReportTemplate}" Style="{StaticResource BaseTextStyle}" />
+                                <TextBox Style="{StaticResource LabTextBoxStyle}"
+                                         Text="{Binding ReportTemplateName, UpdateSourceTrigger=PropertyChanged}" />
+                                <Button Content="{DynamicResource Command.Save}"
+                                        Style="{StaticResource ActionButtonStyle}"
+                                        Command="{Binding SaveAppearanceCommand}" />
+                            </StackPanel>
+                        </DockPanel>
+
+                        <DockPanel Grid.Column="2">
+                            <TextBlock DockPanel.Dock="Top" Text="{DynamicResource Panel.TestComments}" Style="{StaticResource HeadingTextStyle}" HorizontalAlignment="Left" />
+                            <DataGrid Style="{StaticResource LabDataGridStyle}" ItemsSource="{Binding TestComments}">
+                                <DataGrid.Columns>
+                                    <DataGridTextColumn Header="{DynamicResource Column.Code}" Binding="{Binding TestCode}" Width="90" />
+                                    <DataGridTextColumn Header="{DynamicResource Field.Text}" Binding="{Binding Text}" Width="*" />
+                                </DataGrid.Columns>
+                            </DataGrid>
+
+                            <TextBlock DockPanel.Dock="Top" Text="{DynamicResource Field.CorrectionFactor}" Style="{StaticResource HeadingTextStyle}" HorizontalAlignment="Left" />
+                            <DataGrid Style="{StaticResource LabDataGridStyle}" ItemsSource="{Binding CorrectionFactors}">
+                                <DataGrid.Columns>
+                                    <DataGridTextColumn Header="{DynamicResource Column.Name}" Binding="{Binding Name}" Width="*" />
+                                    <DataGridTextColumn Header="{DynamicResource Field.CorrectionExpression}" Binding="{Binding Expression}" Width="*" />
+                                </DataGrid.Columns>
+                            </DataGrid>
+                        </DockPanel>
+                    </Grid>
+                </TabItem>
+
+                <TabItem Header="{DynamicResource Panel.PhysiologicalConditions}" Style="{StaticResource LabTabItemStyle}">
+                    <Grid Margin="4">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="260" />
+                            <ColumnDefinition Width="8" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+
+                        <!-- the condition being composed or amended -->
+                        <DockPanel Grid.Column="0">
+                            <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal">
+                                <Button Content="{DynamicResource Command.Add}"
+                                        Style="{StaticResource ActionButtonStyle}"
+                                        Command="{Binding CreatePhysiologicalConditionCommand}" />
+                                <Button Content="{DynamicResource Command.Edit}"
+                                        Style="{StaticResource ActionButtonStyle}"
+                                        Command="{Binding UpdatePhysiologicalConditionCommand}" />
+                                <Button Content="{DynamicResource Command.Refresh}"
+                                        Style="{StaticResource SecondaryActionButtonStyle}"
+                                        Command="{Binding LoadPhysiologicalConditionsCommand}" />
+                            </StackPanel>
+
+                            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                                <StackPanel>
+                                    <TextBlock Text="{DynamicResource Column.Code}" Style="{StaticResource BaseTextStyle}" />
+                                    <TextBox Style="{StaticResource LabTextBoxStyle}"
+                                             Text="{Binding NewConditionCode, UpdateSourceTrigger=PropertyChanged}" />
+                                    <TextBlock Text="{DynamicResource Column.Name}" Style="{StaticResource BaseTextStyle}" />
+                                    <TextBox Style="{StaticResource LabTextBoxStyle}"
+                                             Text="{Binding NewConditionName, UpdateSourceTrigger=PropertyChanged}" />
+                                    <CheckBox Style="{StaticResource LabCheckBoxStyle}"
+                                              Content="{DynamicResource Field.IsActive}"
+                                              IsChecked="{Binding NewConditionIsActive}" />
+                                    <TextBlock Text="{DynamicResource Column.Sequence}" Style="{StaticResource BaseTextStyle}" />
+                                    <TextBox Style="{StaticResource LabTextBoxStyle}"
+                                             Text="{Binding NewConditionSortOrder, UpdateSourceTrigger=PropertyChanged}" />
+                                </StackPanel>
+                            </ScrollViewer>
+                        </DockPanel>
+
+                        <!-- the conditions of the laboratory's catalogue -->
+                        <DockPanel Grid.Column="2">
+                            <TextBlock DockPanel.Dock="Top"
+                                       Text="{DynamicResource Panel.PhysiologicalConditions}"
+                                       Style="{StaticResource SubHeadingTextStyle}" />
+                            <DataGrid Style="{StaticResource LabDataGridStyle}"
+                                      ItemsSource="{Binding PhysiologicalConditions}"
+                                      SelectedItem="{Binding SelectedPhysiologicalCondition, Mode=TwoWay}">
+                                <DataGrid.Columns>
+                                    <DataGridTextColumn Header="{DynamicResource Column.Code}" Binding="{Binding Code}" Width="120" />
+                                    <DataGridTextColumn Header="{DynamicResource Column.Name}" Binding="{Binding DisplayName}" Width="*" />
+                                    <DataGridTextColumn Header="{DynamicResource Field.IsActive}" Binding="{Binding IsActive}" Width="90" />
+                                    <DataGridTextColumn Header="{DynamicResource Column.Sequence}" Binding="{Binding SortOrder}" Width="90" />
+                                </DataGrid.Columns>
+                            </DataGrid>
+                        </DockPanel>
+                    </Grid>
+                </TabItem>
+            </TabControl>
+        </ScrollViewer>
+    </DockPanel>
+</UserControl>

@@ -1,0 +1,35 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <!--
+      The shared support of the test projects of Ref Lab.
+
+      The project carries no package beyond what the tests themselves carry,
+      and it references no production project: it holds the helpers that the
+      test projects share, so that the deterministic builders, the clock and
+      the guard of the database live in one place rather than in six.
+    -->
+    <TargetFramework>net8.0</TargetFramework>
+    <RootNamespace>RefLab.TestSupport</RootNamespace>
+    <AssemblyName>RefLab.TestSupport</AssemblyName>
+    <IsPackable>false</IsPackable>
+    <Description>Ref Lab — the shared support of the test projects: deterministic builders, the fake clock and the guard of the test database.</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.11.1" />
+    <PackageReference Include="xunit" Version="2.9.3" />
+    <PackageReference Include="coverlet.collector" Version="6.0.2">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <!-- The guard reads the database name of a connection string. -->
+    <PackageReference Include="Microsoft.Data.SqlClient" Version="5.1.6" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- xunit v2 does not contribute implicit usings; declare the namespace once here. -->
+    <Using Include="Xunit" />
+  </ItemGroup>
+
+</Project>

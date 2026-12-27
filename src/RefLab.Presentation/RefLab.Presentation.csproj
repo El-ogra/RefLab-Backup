@@ -1,0 +1,54 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows10.0.17763.0</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <RootNamespace>RefLab.Presentation</RootNamespace>
+    <AssemblyName>RefLab.Presentation</AssemblyName>
+    <Description>Ref Lab — WPF presentation layer implementing the MVVM pattern.</Description>
+    <!--
+      The target framework is versioned to Windows 10 build 1809 so that the
+      platform-compatibility baseline matches the supported operating system.
+      A bare "net8.0-windows" implies TargetPlatformVersion 7.0 and therefore
+      raises NETSDK1135 against any newer SupportedOSPlatformVersion.
+    -->
+    <SupportedOSPlatformVersion>10.0.17763.0</SupportedOSPlatformVersion>
+    <!-- Allows this WPF project to be compiled on a non-Windows build agent. -->
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+    <PackageReference Include="Microsoft.Extensions.Hosting" Version="8.0.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!--
+      The guard of the screen registration is internal, and the presentation
+      test project proves that it accepts every registered screen and that it
+      refuses a screen that cannot receive its view model.
+    -->
+    <InternalsVisibleTo Include="RefLab.Presentation.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!--
+      The manifest of the application declares the per-monitor second version
+      of the DPI awareness, so that a workstation that drives a monitor of a
+      different scale than the one of its laptop renders the interface
+      crisply and cuts no control off. Without the declaration the
+      application is system-DPI aware, which is the behaviour of the
+      framework of the version of the operating system that came before
+      Windows 10.
+    -->
+    <ApplicationManifest Include="app.manifest" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\RefLab.Application\RefLab.Application.csproj" />
+    <ProjectReference Include="..\RefLab.Domain\RefLab.Domain.csproj" />
+    <ProjectReference Include="..\RefLab.Infrastructure\RefLab.Infrastructure.csproj" />
+  </ItemGroup>
+
+</Project>

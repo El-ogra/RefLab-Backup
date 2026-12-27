@@ -1,0 +1,45 @@
+<UserControl x:Class="RefLab.Presentation.Views.LaboratorySettingsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="clr-namespace:RefLab.Presentation.ViewModels"
+             d:DataContext="{d:DesignInstance Type=vm:LaboratorySettingsViewModel}"
+             mc:Ignorable="d"
+             Background="{StaticResource SurfaceBrush}">
+
+    <DockPanel>
+        <Border DockPanel.Dock="Top" Style="{StaticResource ChromePanelStyle}">
+            <TextBlock Text="{DynamicResource Screen.LaboratorySettings}"
+                       Foreground="White"
+                       FontSize="16"
+                       FontWeight="SemiBold"
+                       VerticalAlignment="Center" />
+        </Border>
+
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <StackPanel Margin="8">
+                <TextBlock Text="{DynamicResource Field.PaperSize}" Style="{StaticResource BaseTextStyle}" />
+                <ComboBox Style="{StaticResource LabComboBoxStyle}" HorizontalAlignment="Stretch" ItemsSource="{x:Static vm:EnumSource.PaperSizeValues}" SelectedItem="{Binding PaperSize}" />
+                <TextBlock Text="{DynamicResource Field.ReportSequenceStart}" Style="{StaticResource BaseTextStyle}" />
+                <TextBox Style="{StaticResource LabTextBoxStyle}" Text="{Binding ReportSequenceStart, UpdateSourceTrigger=PropertyChanged}" />
+                <CheckBox Style="{StaticResource LabCheckBoxStyle}" Content="{DynamicResource Field.IsBarcodeAutoCreated}" IsChecked="{Binding IsBarcodeAutoCreated}" />
+                <CheckBox Style="{StaticResource LabCheckBoxStyle}" Content="{DynamicResource Field.IsWorkSheetPrinted}" IsChecked="{Binding IsWorkSheetPrinted}" />
+                <TextBlock Text="{DynamicResource Field.HistoryDisplayMode}" Style="{StaticResource BaseTextStyle}" />
+                <TextBox Style="{StaticResource LabTextBoxStyle}" Text="{Binding HistoryDisplayMode, UpdateSourceTrigger=PropertyChanged}" />
+                <TextBlock Text="{DynamicResource Field.DefaultAccountType}" Style="{StaticResource BaseTextStyle}" />
+                <TextBox Style="{StaticResource LabTextBoxStyle}" Text="{Binding DefaultAccountType, UpdateSourceTrigger=PropertyChanged}" />
+                <TextBlock Text="{DynamicResource Field.DefaultCurrencyCode}" Style="{StaticResource BaseTextStyle}" />
+                <TextBox Style="{StaticResource LabTextBoxStyle}" Text="{Binding DefaultCurrencyCode, UpdateSourceTrigger=PropertyChanged}" />
+                <CheckBox Style="{StaticResource LabCheckBoxStyle}" Content="{DynamicResource Field.IsSettlementRequiredForPrinting}" IsChecked="{Binding IsSettlementRequiredForPrinting}" />
+                <Button Content="{DynamicResource Command.Save}" Style="{StaticResource ActionButtonStyle}" Command="{Binding SaveCommand}" />
+                <TextBlock Text="{DynamicResource Field.ConnectionReceiptHeader}" Style="{StaticResource BaseTextStyle}" />
+                <TextBox Style="{StaticResource LabTextBoxStyle}" Text="{Binding ConnectionReceiptHeader, UpdateSourceTrigger=PropertyChanged}" />
+                <TextBlock Text="{DynamicResource Field.ConnectionReceiptFooter}" Style="{StaticResource BaseTextStyle}" />
+                <TextBox Style="{StaticResource LabTextBoxStyle}" Text="{Binding ConnectionReceiptFooter, UpdateSourceTrigger=PropertyChanged}" />
+                <Button Content="{DynamicResource Command.Apply}" Style="{StaticResource ActionButtonStyle}" Command="{Binding SaveConnectionReceiptCommand}" />
+                <Button Content="{DynamicResource Command.Refresh}" Style="{StaticResource ActionButtonStyle}" Command="{Binding LoadCommand}" />
+            </StackPanel>
+        </ScrollViewer>
+    </DockPanel>
+</UserControl>

@@ -1,0 +1,11 @@
+{
+  "profiles": {
+    "RefLab.Presentation": {
+      "environmentVariables": {
+        "REFLAB_CONNECTION_STRING": "Server=.\\SQLEXPRESS;Database=RefLab_Test;Trusted_Connection=True;TrustServerCertificate=True"
+      },
+      "commandName": "Project"
+    }
+  }
+}
+

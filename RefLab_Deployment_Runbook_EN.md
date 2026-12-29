@@ -317,7 +317,7 @@ of a fresh installation.
 
 ```sql
 BACKUP DATABASE [RefLabDb]
-TO DISK = N'C:\\Backups\\RefLabDb_20261217_2300.bak'
+TO DISK = N'<BACKUP_FILE_PATH>'
 WITH FORMAT, STATS = 10;
 ```
 
@@ -334,7 +334,7 @@ WITH FORMAT, STATS = 10;
 backup run in the laboratory's own log book:
 
 ```sql
-RESTORE VERIFYONLY FROM DISK = N'C:\\Backups\\RefLabDb_20261217_2300.bak';
+RESTORE VERIFYONLY FROM DISK = N'<BACKUP_FILE_PATH>';
 ```
 
 The answer **"The backup set on file 1 is valid."** is the evidence. A
@@ -349,14 +349,14 @@ Run these in PowerShell, signed in as the manager, and replace
 
 ```powershell
 # The folder: the manager and the SQL Server service may write into it.
-icacls "C:\Backups" /inheritance:r /grant:r "NT SERVICE\MSSQL$:(OI)(CI)(M)" "<manager-account>:(OI)(CI)(F)"
+icacls "<BACKUP_FOLDER>" /inheritance:r /grant:r "NT SERVICE\MSSQL$:(OI)(CI)(M)" "<manager-account>:(OI)(CI)(F)"
 
 # The backup file itself: readable by the manager and by the SQL Server
 # service, and by nobody else.
-icacls "C:\Backups\RefLabDb_20261217_2300.bak" /inheritance:r /grant:r "NT SERVICE\MSSQL$:(R)" "<manager-account>:(R)"
+icacls "<BACKUP_FILE_PATH>" /inheritance:r /grant:r "NT SERVICE\MSSQL$:(R)" "<manager-account>:(R)"
 
 # Check what the file is readable by.
-icacls "C:\Backups\RefLabDb_20261217_2300.bak"
+icacls "<BACKUP_FILE_PATH>"
 ```
 
 `NT SERVICE\MSSQL$` is the account SQL Server Express runs under by default.
@@ -390,9 +390,9 @@ longer needed.
 -- logical file of the source and the physical file of the target, with TO
 -- between them.
 RESTORE DATABASE [RefLabDbRestore]
-FROM DISK = N'C:\\Backups\\RefLabDb_20261217_2300.bak'
-WITH MOVE N'RefLabDb' TO N'C:\\Backups\\RefLabDbRestore.mdf',
-     MOVE N'RefLabDb_log' TO N'C:\\Backups\\RefLabDbRestore_log.ldf',
+FROM DISK = N'<BACKUP_FILE_PATH>'
+WITH MOVE N'RefLabDb' TO N'<RESTORE_DATA_FILE_PATH>',
+     MOVE N'RefLabDb_log' TO N'<RESTORE_LOG_FILE_PATH>',
      RECOVERY,
      STATS = 10;
 ```
@@ -593,7 +593,7 @@ as pending, and seeds the clinical catalogue only when the laboratory holds
 none.
 
 ```powershell
-RefLab.Installer.exe --upgrade --backup-folder C:\Backups --reconciliation-folder .\scripts\reconciliation
+RefLab.Installer.exe --upgrade --backup-folder <BACKUP_FOLDER> --reconciliation-folder .\scripts\reconciliation
 ```
 
 | Argument | Meaning |
@@ -643,7 +643,7 @@ application, the media of SQL Server Express 2022, the installer of the .NET
 media of the product.
 
 ```powershell
-.\scripts\build_offline_package.ps1 -OutputPath C:\Package -PublishPath C:\RefLab\publish -SqlMediaPath C:\SQLEXPR_2022 -DotnetRuntimePath C:\dotnet-desktop-runtime-8.0.11-win-x64.exe
+.\scripts\build_offline_package.ps1 -OutputPath <PACKAGE_FOLDER> -PublishPath <PUBLISHED_APPLICATION_FOLDER> -SqlMediaPath <SQL_MEDIA_FOLDER> -DotnetRuntimePath <DESKTOP_RUNTIME_INSTALLER>
 ```
 
 Every argument of the command is **mandatory**: the script refuses to build

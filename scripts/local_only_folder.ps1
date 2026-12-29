@@ -4,7 +4,7 @@
 #   powershell -ExecutionPolicy Bypass -File scripts\local_only_folder.ps1
 
 $ErrorActionPreference = "Stop"
-$repo = "C:\Users\LAP LINK\source\repos\Ref Lab"
+$repo = (Split-Path -Parent $PSScriptRoot)
 $localDir = Join-Path $repo "Docs\Outside the Cloud"
 
 # 1) Create folder if missing
@@ -28,8 +28,8 @@ foreach ($b in $baks) {
 
 # 3) Optional: move other local-only files (edit list as needed)
 $extra = @(
-  "evidence\reverse-engineering\exports\tables\testtable.json",
-  "evidence\reverse-engineering\exports\tables\normalrange.json"
+  "CHANGE_ME",
+  "CHANGE_ME"
 )
 foreach ($rel in $extra) {
   $src = Join-Path $repo $rel

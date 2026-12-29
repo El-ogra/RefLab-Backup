@@ -38,7 +38,7 @@
     with no internet connection has to be able to install it.
 
 .EXAMPLE
-    .\build_offline_package.ps1 -OutputPath C:Package -PublishPath C:RefLabpublish -SqlMediaPath C:SQLEXPRESS_2022 -DotnetRuntimePath C:dotnet-desktop-runtime.exe
+    .\build_offline_package.ps1 -OutputPath <package-folder> -PublishPath <published-application-folder> -SqlMediaPath <sql-media-folder> -DotnetRuntimePath <desktop-runtime-installer>
 #>
 
 [CmdletBinding()]

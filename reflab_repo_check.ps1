@@ -2,7 +2,7 @@
 <#
   RefLab - Repository Identity Check  (READ-ONLY / no builds / no tests / no database access)
   Usage:
-    powershell -NoProfile -ExecutionPolicy Bypass -File .\reflab_repo_check.ps1 "F:\kkk\acurte testing\Checking the received archive\Extracted"
+    powershell -NoProfile -ExecutionPolicy Bypass -File .\reflab_repo_check.ps1 "<path-to-the-received-archive>"
   Output: on screen + RefLab-RepoCheck-<timestamp>.txt next to this script
 #>
 param([string]$Root = "", [switch]$FullTree,[switch]$NoPause)
